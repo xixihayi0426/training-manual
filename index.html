@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f1f3f6">
 <title>训练手册</title>
 <style>
-:root{--bg:#f1f3f6;--card:#fff;--ink:#14213d;--mute:#5b6577;--line:#d9dee7;--acc:#2457f5;--acc-ink:#fff;--soft:#e8edfb;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2030;--ink:#e8ecf4;--mute:#9aa4b8;--line:#2c3448;--acc:#6d8dff;--acc-ink:#0b1020;--soft:#222c4a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10141c;--card:#1a2030;--ink:#e8ecf4;--mute:#9aa4b8;--line:#2c3448;--acc:#6d8dff;--acc-ink:#0b1020;--soft:#222c4a;color-scheme:dark}
+:root{--bg:#f1f3f6;--card:#fff;--ink:#14213d;--mute:#5b6577;--line:#d9dee7;--acc:#2457f5;--acc-ink:#fff;--ok:#1f8a5b;--soft:#e8edfb;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2030;--ink:#e8ecf4;--mute:#9aa4b8;--line:#2c3448;--acc:#6d8dff;--acc-ink:#0b1020;--ok:#4cc48d;--soft:#222c4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#1a2030;--ink:#e8ecf4;--mute:#9aa4b8;--line:#2c3448;--acc:#6d8dff;--acc-ink:#0b1020;--ok:#4cc48d;--soft:#222c4a;color-scheme:dark}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
@@ -17,10 +16,10 @@ header{padding:22px 0 8px}
 h1{font-size:28px;line-height:1.2;margin:0 0 4px;letter-spacing:.02em}
 .sub{margin:0;color:var(--mute);font-size:14px}
 .wk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px}
-select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px}
 nav::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:-1}
-nav button{flex:1;min-width:0;font:inherit;font-size:14px;line-height:1.3;padding:8px 2px;min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;touch-action:manipulation}
+nav button{flex:1;font:inherit;font-size:14px;line-height:1.3;padding:8px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer}
 nav button b{display:block;font-size:16px}
 nav button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -32,17 +31,16 @@ h2{font-size:20px;margin:18px 0 2px}
 .ex h3{font-size:17px;margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .ex h3 span{font-size:14px;color:var(--acc);font-weight:600;white-space:nowrap}
 .meta{color:var(--mute);font-size:13px;margin:2px 0 8px}
-details summary{cursor:pointer;font-size:14px;color:var(--mute);padding:8px 0;min-height:40px}
+details summary{cursor:pointer;font-size:14px;color:var(--mute);padding:2px 0}
 details ul{margin:6px 0 10px;padding-left:20px;font-size:14.5px}
 details li{margin:3px 0}
-.row{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}
-.row.one{grid-template-columns:42px minmax(0,1fr)}
+.row{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px;align-items:center;margin:6px 0}
+.row.one{grid-template-columns:34px 1fr}
 .row i{font-style:normal;color:var(--mute);font-size:13px}
 .row label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
-input{width:100%;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input{width:100%;min-width:0;font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .rule{margin-top:22px;font-size:14px;color:var(--mute)}
 .rule p{margin:6px 0}
-@media(max-width:360px){.wrap{padding-left:12px;padding-right:12px}nav{gap:4px}nav button{font-size:12px}.row{gap:5px}}
 </style>
 </head>
 <body>
@@ -50,86 +48,81 @@ input{width:100%;min-width:0;font:inherit;font-size:16px;padding:8px;border:1px 
 <header>
 <h1>训练手册</h1>
 <p class="sub">减脂增肌 6 个月，周一至周五，晨间空腹训练</p>
-<div class="wk"><label for="wk">当前是第</label><select id="wk" aria-label="选择训练周"></select><span>周</span></div>
+<div class="wk"><label for="wk">当前是第</label><select id="wk"></select><span>周</span></div>
 </header>
-<nav id="tabs" role="tablist" aria-label="训练日"></nav>
+<nav id="tabs" role="tablist"></nav>
 <main id="app"></main>
 <section class="rule">
 <p><b>什么时候加重量：</b>某个动作所有组都做到次数上限，并且最后一组还留有 1 到 2 次余力，下次上肢加 2.5kg，下肢加 5kg。做不到就保持重量，把动作做标准。</p>
 <p><b>前两周：</b>重量偏轻，先熟悉动作轨迹，从第三周开始正式加重。</p>
 <p><b>身体信号：</b>关节出现尖锐疼痛、头晕或手抖发虚，立即停下处理，不要硬撑。</p>
-<p class="sub">训练记录保存在当前设备的浏览器中。</p>
 </section>
 </div>
 <script>
-"use strict";
 var D=[
-{n:"周一",t:"推",f:"胸、肩、三头",ex:[
-["杠铃卧推",4,"8",120,["肩胛收紧下沉，背部自然微拱，贴住凳面","杠铃落到乳头连线附近，小臂尽量垂直地面","推起时呼气，双脚踩实地面","重量接近极限时请人保护，或使用安全架"]],
-["上斜哑铃卧推",3,"10",90,["凳子调到约 30 度","哑铃下放到胸上部两侧，肘与身体约 45 度","顶端不要锁死肘部，用胸发力向中间夹"]],
-["坐姿哑铃推肩",3,"10",90,["核心收紧，腰不要过度后仰","哑铃从耳侧推向头顶上方","下放到约下巴的高度"]],
-["侧平举",3,"15",60,["用小重量，微屈肘","肘带领手向两侧抬到与肩同高","不借力甩身体，下放慢一点"]],
-["绳索下压",3,"12",60,["大臂夹紧身体，保持不动","只动小臂，下压到手臂完全伸直","回放时慢 2 秒"]]]},
-{n:"周二",t:"拉",f:"背、二头",ex:[
-["高位下拉或引体向上",4,"8",120,["胸微挺，想着把肘向下、向后拉","拉到下巴到锁骨之间","不要靠身体后仰甩动，顶端停 1 秒"]],
-["杠铃划船",4,"8",120,["髋向后推，上身前倾接近 45 度，背部保持平直","杠铃拉向肚脐位置","顶端挤压背部 1 秒再放下"]],
-["坐姿划船",3,"10",90,["挺胸，先让肩胛向后收，再拉动手臂","拉到腹部","回放时背部不要弓"]],
-["面拉",3,"15",60,["绳索高度与眼睛齐平","拉向脸部，肘高于手腕","轻重量，练的是后肩和肩袖"]],
-["哑铃弯举",3,"12",60,["肘贴紧身体并固定","顶端挤压二头","下放慢 3 秒，不要甩腰"]]]},
-{n:"周三",t:"腿和核心",f:"腿、臀、腹",ex:[
-["杠铃深蹲",4,"8",150,["双脚与肩同宽，脚尖略向外","吸气收紧腹部，膝盖与脚尖同方向","蹲到大腿接近平行，起身时全脚掌发力"]],
-["罗马尼亚硬拉",3,"10",120,["膝盖微屈并基本固定，髋向后推","杠铃贴着大腿下滑到小腿中部，背始终平直","大腿后侧有明显拉伸感再起身"]],
-["腿举",3,"12",90,["双脚放平台中间，与肩同宽","膝盖不要锁死","下放到膝盖约 90 度，腰臀不离开靠垫"]],
-["腿弯举",3,"12",60,["髋部贴紧垫子","弯到顶端停 1 秒","缓慢放下"]],
-["悬垂举腿",3,"12",60,["先收腹卷起骨盆，再抬腿","不要靠摆动借力","做不了就屈膝"]],
-["平板支撑",3,"60",45,["肘在肩的正下方","身体成一条直线，收紧腹部和臀部，不塌腰","保持正常呼吸"],"s"]]},
-{n:"周四",t:"上肢",f:"肩、胸背补量、手臂",ex:[
-["哑铃推肩",4,"10",90,["核心收紧，不要塌腰","从耳侧推到头顶上方","控制下放，不要砸下来"]],
-["器械夹胸",3,"12",75,["肩胛固定在靠垫上，肘微屈","向中间夹到胸前停 1 秒","慢慢回放，保持胸部的拉伸感"]],
-["单臂哑铃划船",3,"12",75,["一手一膝撑在凳上，背部平直","肘向后向上拉到腰侧","身体不要转动"]],
-["侧平举",4,"15",60,["小重量，肘带领手向上","与肩同高即可，不用抬更高","下放慢一点"]],
-["锤式弯举",3,"12",60,["手心相对，肘固定在身体两侧","不要摆动身体借力","顶端挤压，慢放"]],
-["窄距俯卧撑或绳索下压",3,"12",60,["手略窄于肩，肘贴近身体","身体保持一条直线","做不了标准俯卧撑就用绳索下压"]]]},
-{n:"周五",t:"全身和核心",f:"全身、腹",ex:[
-["硬拉",3,"6",150,["杠铃贴着小腿，髋略高于膝","吸气收紧腹部和背，让杠铃贴着腿拉起","站直时用臀发力，不要过度后仰","重量从轻开始，动作比重量重要"]],
-["哑铃卧推",3,"10",90,["肩胛收紧，贴住凳面","哑铃下放到胸两侧，肘约 45 度","推起时胸部发力"]],
-["高位下拉或引体向上",3,"10",90,["想着把肘拉向身体两侧","拉到锁骨附近","控制回放，肩不要耸"]],
-["箭步蹲",3,"10",75,["步幅足够大，下蹲时身体垂直向下","前脚膝盖对着脚尖，不内扣","后膝轻触地面再起身"]],
-["卷腹",3,"15",45,["下背贴地，用腹部卷起肩胛离地","下巴不要贴胸口","呼气时卷起，吸气时慢放"]],
-["俄罗斯转体",3,"20",45,["上身后倾约 45 度，脚点地或离地","转动的是躯干，不是甩手","控制速度，保持背部挺直"]]]}
+{n:'周一',t:'推',f:'胸、肩、三头',ex:[
+['杠铃卧推',4,'8',120,['肩胛收紧下沉，背部自然微拱，贴住凳面','杠铃落到乳头连线附近，小臂尽量垂直地面','推起时呼气，双脚踩实地面','重量接近极限时请人保护，或使用安全架']],
+['上斜哑铃卧推',3,'10',90,['凳子调到约 30 度','哑铃下放到胸上部两侧，肘与身体约 45 度','顶端不要锁死肘部，用胸发力向中间夹']],
+['坐姿哑铃推肩',3,'10',90,['核心收紧，腰不要过度后仰','哑铃从耳侧推向头顶上方','下放到约下巴的高度']],
+['侧平举',3,'15',60,['用小重量，微屈肘','肘带领手向两侧抬到与肩同高','不借力甩身体，下放慢一点']],
+['绳索下压',3,'12',60,['大臂夹紧身体，保持不动','只动小臂，下压到手臂完全伸直','回放时慢 2 秒']]]},
+{n:'周二',t:'拉',f:'背、二头',ex:[
+['高位下拉或引体向上',4,'8',120,['胸微挺，想着把肘向下、向后拉','拉到下巴到锁骨之间','不要靠身体后仰甩动，顶端停 1 秒']],
+['杠铃划船',4,'8',120,['髋向后推，上身前倾接近 45 度，背部保持平直','杠铃拉向肚脐位置','顶端挤压背部 1 秒再放下']],
+['坐姿划船',3,'10',90,['挺胸，先让肩胛向后收，再拉动手臂','拉到腹部','回放时背部不要弓']],
+['面拉',3,'15',60,['绳索高度与眼睛齐平','拉向脸部，肘高于手腕','轻重量，练的是后肩和肩袖']],
+['哑铃弯举',3,'12',60,['肘贴紧身体并固定','顶端挤压二头','下放慢 3 秒，不要甩腰']]]},
+{n:'周三',t:'腿和核心',f:'腿、臀、腹',ex:[
+['杠铃深蹲',4,'8',150,['双脚与肩同宽，脚尖略向外','吸气收紧腹部，膝盖与脚尖同方向','蹲到大腿接近平行，起身时全脚掌发力']],
+['罗马尼亚硬拉',3,'10',120,['膝盖微屈并基本固定，髋向后推','杠铃贴着大腿下滑到小腿中部，背始终平直','大腿后侧有明显拉伸感再起身']],
+['腿举',3,'12',90,['双脚放平台中间，与肩同宽','膝盖不要锁死','下放到膝盖约 90 度，腰臀不离开靠垫']],
+['腿弯举',3,'12',60,['髋部贴紧垫子','弯到顶端停 1 秒','缓慢放下']],
+['悬垂举腿',3,'12',60,['先收腹卷起骨盆，再抬腿','不要靠摆动借力','做不了就屈膝']],
+['平板支撑',3,'60',45,['肘在肩的正下方','身体成一条直线，收紧腹部和臀部，不塌腰','保持正常呼吸'],'s']]},
+{n:'周四',t:'上肢',f:'肩、胸背补量、手臂',ex:[
+['哑铃推肩',4,'10',90,['核心收紧，不要塌腰','从耳侧推到头顶上方','控制下放，不要砸下来']],
+['器械夹胸',3,'12',75,['肩胛固定在靠垫上，肘微屈','向中间夹到胸前停 1 秒','慢慢回放，保持胸部的拉伸感']],
+['单臂哑铃划船',3,'12',75,['一手一膝撑在凳上，背部平直','肘向后向上拉到腰侧','身体不要转动']],
+['侧平举',4,'15',60,['小重量，肘带领手向上','与肩同高即可，不用抬更高','下放慢一点']],
+['锤式弯举',3,'12',60,['手心相对，肘固定在身体两侧','不要摆动身体借力','顶端挤压，慢放']],
+['窄距俯卧撑或绳索下压',3,'12',60,['手略窄于肩，肘贴近身体','身体保持一条直线','做不了标准俯卧撑就用绳索下压']]]},
+{n:'周五',t:'全身和核心',f:'全身、腹',ex:[
+['硬拉',3,'6',150,['杠铃贴着小腿，髋略高于膝','吸气收紧腹部和背，让杠铃贴着腿拉起','站直时用臀发力，不要过度后仰','重量从轻开始，动作比重量重要']],
+['哑铃卧推',3,'10',90,['肩胛收紧，贴住凳面','哑铃下放到胸两侧，肘约 45 度','推起时胸部发力']],
+['高位下拉或引体向上',3,'10',90,['想着把肘拉向身体两侧','拉到锁骨附近','控制回放，肩不要耸']],
+['箭步蹲',3,'10',75,['步幅足够大，下蹲时身体垂直向下','前脚膝盖对着脚尖，不内扣','后膝轻触地面再起身']],
+['卷腹',3,'15',45,['下背贴地，用腹部卷起肩胛离地','下巴不要贴胸口','呼气时卷起，吸气时慢放']],
+['俄罗斯转体',3,'20',45,['上身后倾约 45 度，脚点地或离地','转动的是躯干，不是甩手','控制速度，保持背部挺直']]]}
 ];
-var memory={};
-function get(key){try{var value=localStorage.getItem(key);return value===null?(memory[key]||""):value}catch(error){return memory[key]||""}}
-function set(key,value){memory[key]=value;try{localStorage.setItem(key,value)}catch(error){/* Continue for this session if storage is unavailable. */}}
-function esc(value){return String(value).replace(/[&<>"']/g,function(char){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]})}
-var wk=+get("wk")||1,cur=0;
+var mem={};
+function get(k){try{var v=localStorage.getItem(k);return v===null?(mem[k]||''):v}catch(e){return mem[k]||''}}
+function set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+var wk=+get('wk')||1,cur=0;
 var dow=new Date().getDay();cur=(dow>=1&&dow<=5)?dow-1:0;
-var wkSel=document.getElementById("wk"),tabs=document.getElementById("tabs"),app=document.getElementById("app");
-for(var i=1;i<=26;i++){var option=document.createElement("option");option.value=i;option.textContent=i;wkSel.appendChild(option)}
+var wkSel=document.getElementById('wk'),tabs=document.getElementById('tabs'),app=document.getElementById('app');
+for(var i=1;i<=26;i++){var o=document.createElement('option');o.value=i;o.textContent=i;wkSel.appendChild(o)}
 wkSel.value=wk;
-wkSel.onchange=function(){wk=+wkSel.value;set("wk",wk);render()};
-function keyFor(week,day,exercise,setNumber,field){return "w"+week+"d"+day+"e"+exercise+"s"+setNumber+field}
+wkSel.onchange=function(){wk=+wkSel.value;set('wk',wk);render()};
+function kf(w,d,e,s,f){return 'w'+w+'d'+d+'e'+e+'s'+s+f}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function render(){
-tabs.innerHTML=D.map(function(day,index){return '<button role="tab" aria-selected="'+(index===cur)+'" aria-controls="app" id="tab-'+index+'" data-d="'+index+'"><b>'+day.n+"</b>"+day.t.slice(0,2)+"</button>"}).join("");
-var day=D[cur],html='<h2 id="day-title">'+day.n+"："+day.t+'</h2><p class="focus">重点：'+day.f+"</p>";
-html+='<div class="box"><b>热身，约 8 分钟</b>快走或椭圆机 5 分钟，再做肩、髋的动态活动。第一个动作先用空杆或轻重量做 2 组，再进入正式组。练前 15 到 20 分钟可吃半根香蕉。</div>';
-day.ex.forEach(function(exercise,exerciseIndex){
-var seconds=exercise[5]==="s",unit=seconds?"秒":"次";
-html+='<div class="ex"><h3>'+esc(exercise[0])+"<span>"+exercise[1]+" x "+exercise[2]+(seconds?" 秒":"")+'</span></h3><p class="meta">组间休息 '+exercise[3]+" 秒</p>";
-html+='<details open><summary>动作要点</summary><ul>'+exercise[4].map(function(tip){return "<li>"+esc(tip)+"</li>"}).join("")+"</ul></details>";
-for(var setNumber=1;setNumber<=exercise[1];setNumber++){
-var previousValue=get(keyFor(wk-1,cur,exerciseIndex,setNumber,seconds?"r":"k"));
-if(seconds){html+='<div class="row one"><i>第'+setNumber+'组</i><label><input inputmode="numeric" data-k="'+keyFor(wk,cur,exerciseIndex,setNumber,"r")+'" placeholder="'+esc(previousValue||"秒数")+'" value="'+esc(get(keyFor(wk,cur,exerciseIndex,setNumber,"r")))+'" aria-label="第'+setNumber+'组秒数">秒</label></div>'}
-else{html+='<div class="row"><i>第'+setNumber+'组</i><label><input inputmode="decimal" data-k="'+keyFor(wk,cur,exerciseIndex,setNumber,"k")+'" placeholder="'+esc(previousValue||"重量")+'" value="'+esc(get(keyFor(wk,cur,exerciseIndex,setNumber,"k")))+'" aria-label="第'+setNumber+'组重量">kg</label><label><input inputmode="numeric" data-k="'+keyFor(wk,cur,exerciseIndex,setNumber,"r")+'" placeholder="'+esc(get(keyFor(wk-1,cur,exerciseIndex,setNumber,"r"))||"次数")+'" value="'+esc(get(keyFor(wk,cur,exerciseIndex,setNumber,"r")))+'" aria-label="第'+setNumber+'组次数">'+unit+"</label></div>"}
+tabs.innerHTML=D.map(function(d,i){return '<button role="tab" aria-selected="'+(i===cur)+'" data-d="'+i+'"><b>'+d.n+'</b>'+d.t.slice(0,2)+'</button>'}).join('');
+var d=D[cur],h='<h2>'+d.n+'：'+d.t+'</h2><p class="focus">重点：'+d.f+'</p>';
+h+='<div class="box"><b>热身，约 8 分钟</b>快走或椭圆机 5 分钟，再做肩、髋的动态活动。第一个动作先用空杆或轻重量做 2 组，再进入正式组。练前 15 到 20 分钟可吃半根香蕉。</div>';
+d.ex.forEach(function(x,e){
+var sec=x[5]==='s',un=sec?'秒':'次';
+h+='<div class="ex"><h3>'+esc(x[0])+'<span>'+x[1]+' x '+x[2]+(sec?' 秒':'')+'</span></h3><p class="meta">组间休息 '+x[3]+' 秒</p>';
+h+='<details open><summary>动作要点</summary><ul>'+x[4].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></details>';
+for(var s=1;s<=x[1];s++){
+var pk=kf(wk-1,cur,e,s,'k'),pr=kf(wk-1,cur,e,s,'r');
+if(sec){h+='<div class="row one"><i>第'+s+'组</i><label><input inputmode="numeric" data-k="'+kf(wk,cur,e,s,'r')+'" placeholder="'+(get(pr)||'秒数')+'" value="'+esc(get(kf(wk,cur,e,s,'r')))+'" aria-label="第'+s+'组秒数">秒</label></div>'}
+else{h+='<div class="row"><i>第'+s+'组</i><label><input inputmode="decimal" data-k="'+kf(wk,cur,e,s,'k')+'" placeholder="'+(get(pk)||'重量')+'" value="'+esc(get(kf(wk,cur,e,s,'k')))+'" aria-label="第'+s+'组重量">kg</label><label><input inputmode="numeric" data-k="'+kf(wk,cur,e,s,'r')+'" placeholder="'+(get(pr)||'次数')+'" value="'+esc(get(kf(wk,cur,e,s,'r')))+'" aria-label="第'+s+'组次数">'+un+'</label></div>'}
 }
-html+="</div>";
-});
-html+='<div class="box"><b>练后有氧，约 15 分钟</b>爬坡快走或椭圆机，心率大约 120 到 135。时间紧的日子可以省略，力量训练优先。练完洗澡后吃早餐。</div>';
-app.innerHTML=html;
-tabs.querySelectorAll("button").forEach(function(button){button.setAttribute("aria-selected",String(+button.dataset.d===cur));button.setAttribute("aria-label",D[+button.dataset.d].n+" "+D[+button.dataset.d].t)});
-}
-tabs.addEventListener("click",function(event){var button=event.target.closest("button");if(!button)return;cur=+button.dataset.d;render();window.scrollTo(0,0)});
-app.addEventListener("input",function(event){var key=event.target.dataset.k;if(key)set(key,event.target.value)});
+h+='</div>'});
+h+='<div class="box"><b>练后有氧，约 15 分钟</b>爬坡快走或椭圆机，心率大约 120 到 135。时间紧的日子可以省略，力量训练优先。练完洗澡后吃早餐。</div>';
+app.innerHTML=h}
+tabs.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;cur=+b.dataset.d;render();window.scrollTo(0,0)});
+app.addEventListener('input',function(ev){var k=ev.target.dataset.k;if(k)set(k,ev.target.value)});
 render();
 </script>
 </body>
