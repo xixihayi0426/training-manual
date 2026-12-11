@@ -43,6 +43,8 @@ input{width:100%;min-width:0;font:inherit;font-size:16px;padding:7px 8px;border:
 .rule p{margin:6px 0}
 .adj{display:flex;gap:8px;margin-top:8px}
 .adj button{flex:1;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.cp{display:block;width:100%;margin:14px 0 8px;font:inherit;font-size:16px;padding:12px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+textarea{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -122,10 +124,12 @@ else{h+='<div class="row"><i>第'+s+'组</i><label><input inputmode="decimal" da
 }
 h+='<div class="adj"><button data-a="-" data-e="'+e+'">－ 减一组</button><button data-a="+" data-e="'+e+'">＋ 加一组</button></div></div>'});
 h+='<div class="box"><b>练后有氧，约 15 分钟</b>爬坡快走或椭圆机，心率大约 120 到 135。时间紧的日子可以省略，力量训练优先。练完洗澡后吃早餐。</div>';
+h+='<button class="cp" id="cp">复制今日记录，发给教练</button><textarea id="out" rows="9" readonly hidden></textarea>';
 app.innerHTML=h}
 tabs.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;cur=+b.dataset.d;render();window.scrollTo(0,0)});
 app.addEventListener('input',function(ev){var k=ev.target.dataset.k;if(k)set(k,ev.target.value)});
 app.addEventListener('click',function(ev){var b=ev.target.closest('button[data-a]');if(!b)return;var e=+b.dataset.e,key='n'+wk+'d'+cur+'e'+e,n=+get(key)||D[cur].ex[e][1];n=b.dataset.a==='+'?Math.min(n+1,8):Math.max(n-1,1);set(key,n);var y=window.scrollY;render();window.scrollTo(0,y)});
+app.addEventListener('click',function(ev){if(ev.target.id!=='cp')return;var d=D[cur],L=['第'+wk+'周 '+d.n+' '+d.t];d.ex.forEach(function(x,e){var sec=x[5]==='s',n=+get('n'+wk+'d'+cur+'e'+e)||x[1],p=[];for(var s=1;s<=n;s++){var k=get(kf(wk,cur,e,s,'k')),r=get(kf(wk,cur,e,s,'r'));if(sec){if(r)p.push(r+'秒')}else if(k||r){p.push((k||'?')+'kg×'+(r||'?'))}}if(p.length)L.push(x[0]+'：'+p.join('、'))});if(L.length===1)L.push('今天还没有记录');var t=L.join('\n'),o=document.getElementById('out'),b=ev.target;o.value=t;o.hidden=false;o.select();var ok=function(){b.textContent='已复制，去粘贴给教练'},no=function(){b.textContent='请长按上面的文字，选择复制'};try{navigator.clipboard.writeText(t).then(ok,function(){try{document.execCommand('copy')?ok():no()}catch(e){no()}})}catch(e){try{document.execCommand('copy')?ok():no()}catch(e2){no()}}});
 render();
 </script>
 </body>
