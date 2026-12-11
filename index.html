@@ -41,6 +41,8 @@ details li{margin:3px 0}
 input{width:100%;min-width:0;font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .rule{margin-top:22px;font-size:14px;color:var(--mute)}
 .rule p{margin:6px 0}
+.adj{display:flex;gap:8px;margin-top:8px}
+.adj button{flex:1;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -113,16 +115,17 @@ d.ex.forEach(function(x,e){
 var sec=x[5]==='s',un=sec?'秒':'次';
 h+='<div class="ex"><h3>'+esc(x[0])+'<span>'+x[1]+' x '+x[2]+(sec?' 秒':'')+'</span></h3><p class="meta">组间休息 '+x[3]+' 秒</p>';
 h+='<details open><summary>动作要点</summary><ul>'+x[4].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></details>';
-for(var s=1;s<=x[1];s++){
+var n=+get('n'+wk+'d'+cur+'e'+e)||x[1];for(var s=1;s<=n;s++){
 var pk=kf(wk-1,cur,e,s,'k'),pr=kf(wk-1,cur,e,s,'r');
 if(sec){h+='<div class="row one"><i>第'+s+'组</i><label><input inputmode="numeric" data-k="'+kf(wk,cur,e,s,'r')+'" placeholder="'+(get(pr)||'秒数')+'" value="'+esc(get(kf(wk,cur,e,s,'r')))+'" aria-label="第'+s+'组秒数">秒</label></div>'}
 else{h+='<div class="row"><i>第'+s+'组</i><label><input inputmode="decimal" data-k="'+kf(wk,cur,e,s,'k')+'" placeholder="'+(get(pk)||'重量')+'" value="'+esc(get(kf(wk,cur,e,s,'k')))+'" aria-label="第'+s+'组重量">kg</label><label><input inputmode="numeric" data-k="'+kf(wk,cur,e,s,'r')+'" placeholder="'+(get(pr)||'次数')+'" value="'+esc(get(kf(wk,cur,e,s,'r')))+'" aria-label="第'+s+'组次数">'+un+'</label></div>'}
 }
-h+='</div>'});
+h+='<div class="adj"><button data-a="-" data-e="'+e+'">－ 减一组</button><button data-a="+" data-e="'+e+'">＋ 加一组</button></div></div>'});
 h+='<div class="box"><b>练后有氧，约 15 分钟</b>爬坡快走或椭圆机，心率大约 120 到 135。时间紧的日子可以省略，力量训练优先。练完洗澡后吃早餐。</div>';
 app.innerHTML=h}
 tabs.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;cur=+b.dataset.d;render();window.scrollTo(0,0)});
 app.addEventListener('input',function(ev){var k=ev.target.dataset.k;if(k)set(k,ev.target.value)});
+app.addEventListener('click',function(ev){var b=ev.target.closest('button[data-a]');if(!b)return;var e=+b.dataset.e,key='n'+wk+'d'+cur+'e'+e,n=+get(key)||D[cur].ex[e][1];n=b.dataset.a==='+'?Math.min(n+1,8):Math.max(n-1,1);set(key,n);var y=window.scrollY;render();window.scrollTo(0,y)});
 render();
 </script>
 </body>
