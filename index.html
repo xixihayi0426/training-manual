@@ -1,136 +1,941 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>训练手册</title>
-<style>
-:root{--bg:#f1f3f6;--card:#fff;--ink:#14213d;--mute:#5b6577;--line:#d9dee7;--acc:#2457f5;--acc-ink:#fff;--ok:#1f8a5b;--soft:#e8edfb;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2030;--ink:#e8ecf4;--mute:#9aa4b8;--line:#2c3448;--acc:#6d8dff;--acc-ink:#0b1020;--ok:#4cc48d;--soft:#222c4a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10141c;--card:#1a2030;--ink:#e8ecf4;--mute:#9aa4b8;--line:#2c3448;--acc:#6d8dff;--acc-ink:#0b1020;--ok:#4cc48d;--soft:#222c4a;color-scheme:dark}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
-header{padding:22px 0 8px}
-h1{font-size:28px;line-height:1.2;margin:0 0 4px;letter-spacing:.02em}
-.sub{margin:0;color:var(--mute);font-size:14px}
-.wk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px}
-select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:6px}
-nav::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:-1}
-nav button{flex:1;font:inherit;font-size:14px;line-height:1.3;padding:8px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer}
-nav button b{display:block;font-size:16px}
-nav button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-h2{font-size:20px;margin:18px 0 2px}
-.focus{color:var(--mute);font-size:14px;margin:0 0 10px}
-.box{background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
-.box b{display:block;margin-bottom:2px}
-.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
-.ex h3{font-size:17px;margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.ex h3 span{font-size:14px;color:var(--acc);font-weight:600;white-space:nowrap}
-.meta{color:var(--mute);font-size:13px;margin:2px 0 8px}
-details summary{cursor:pointer;font-size:14px;color:var(--mute);padding:2px 0}
-details ul{margin:6px 0 10px;padding-left:20px;font-size:14.5px}
-details li{margin:3px 0}
-.row{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px;align-items:center;margin:6px 0}
-.row.one{grid-template-columns:34px 1fr}
-.row i{font-style:normal;color:var(--mute);font-size:13px}
-.row label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
-input{width:100%;min-width:0;font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.rule{margin-top:22px;font-size:14px;color:var(--mute)}
-.rule p{margin:6px 0}
-.adj{display:flex;gap:8px;margin-top:8px}
-.adj button{flex:1;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
-.cp{display:block;width:100%;margin:14px 0 8px;font:inherit;font-size:16px;padding:12px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);cursor:pointer}
-textarea{width:100%;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101417">
+  <meta name="description" content="工作日力量、有氧训练手册，含动作示意、逐组记录和上周对照。">
+  <title>训练手册</title>
+  <style>
+:root{color-scheme:dark;--bg:#101417;--panel:#181e22;--soft:#20282d;--line:#344047;--text:#f1f4ef;--muted:#b4bfbd;--accent:#d8fa79;--ink:#17200c;--radius:18px;font-family:system-ui,"Microsoft YaHei","PingFang SC",sans-serif;font-size:100%}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:calc(110px + env(safe-area-inset-bottom))}button,input,select,textarea{font:inherit}button,input,select,textarea,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{text-decoration:none;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.shell{max-width:1040px;margin:auto;padding-inline:24px}.header-inner{display:flex;justify-content:space-between;align-items:center;min-height:67px;gap:10px}.brand{display:flex;align-items:center;gap:11px;font-weight:780;letter-spacing:.04em}.brand-icon{width:35px;height:35px;display:grid;place-items:center;background:var(--accent);color:var(--ink);border-radius:9px}.brand-icon svg{width:24px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round}.storage-status{color:var(--muted);font-size:.82rem}.storage-status.problem{color:#ffc184}.navigation{position:sticky;top:0;z-index:5;background:#101417f5;border-block:1px solid #263035;backdrop-filter:blur(10px)}.weekdays{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding-block:10px}.weekdays a{display:block;min-height:52px;padding:7px 5px;text-align:center;border:1px solid transparent;border-radius:10px;font-weight:700;line-height:1.3;color:var(--muted)}.weekdays a:hover{background:var(--soft)}.weekdays a[aria-current=date]{background:var(--accent);color:var(--ink)}.tab-date{display:block;font-size:.82rem;font-weight:550;margin-top:2px}
+.overview{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;margin:25px 0 24px;padding:28px 30px;border:1px solid #384635;border-radius:var(--radius);background:radial-gradient(ellipse at 38% 125%,#33482b 0%,transparent 66%),linear-gradient(110deg,#1b2821,#1b2124);overflow:hidden}.overview::after{content:"";position:absolute;right:-78px;top:-130px;width:260px;height:260px;border:1px solid #a0c38937;transform:rotate(32deg);box-shadow:0 0 0 19px #a0c38910,0 0 0 42px #a0c38910;pointer-events:none}.overview>*{position:relative;z-index:1}.eyebrow{margin:0 0 4px;color:var(--accent);font-size:.875rem;font-weight:700}.overview h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.04em;line-height:1.12;margin:0 0 8px}.day-description{margin:0;color:#d5ded4}.date-controls{display:grid;gap:5px;min-width:155px;align-content:center}.date-controls label{font-size:.875rem;color:var(--muted)}.date-controls input,.record input,.record select,.variant select{border:1px solid var(--line);background:#11171a;color:var(--text);border-radius:9px;min-height:44px;padding:6px 9px;min-width:0}.week-controls{display:flex;gap:6px}.week-controls button{flex:1}.week-controls button,.exercise-links button{border:1px solid var(--line);background:#1b2427;color:var(--text);border-radius:8px;min-height:42px;padding:4px 12px;font-size:.875rem}.week-controls button:hover,.exercise-links button:hover{border-color:#b0cdb0}.date-feedback{color:#ffd2a9;font-size:.875rem;margin:0}.date-feedback:empty{display:none}.workout-index{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:7px}.workout-index h2{margin:0;font-size:1.15rem}.workout-index span{color:var(--muted);font-size:.875rem}.exercise-links{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.card{scroll-margin-top:92px;border-radius:var(--radius);border:1px solid #2c3639;background:var(--panel);padding:18px;min-width:0}.card h3{font-size:1.24rem;line-height:1.28;margin:0 0 6px}.card .equipment{color:var(--muted);margin:0;font-size:.875rem}.specs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.specs span{border-radius:6px;background:var(--soft);padding:4px 8px;font-size:.875rem;font-weight:650;color:var(--muted)}.specs .dose{background:#34412a;color:var(--accent)}.pose-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}.pose{border:1px solid #344344;border-radius:11px;background:linear-gradient(155deg,#202c2b,#141c20);text-align:center;padding:4px 4px 7px;min-width:0}.pose svg{display:block;width:100%;height:auto;max-height:120px}.pose span{font-size:.875rem;color:#dbe5df}.pose path{fill:none;stroke-linejoin:round;stroke-linecap:round}.pose .floor{stroke:#364846;stroke-width:1}.pose .machine{stroke:#8c9a98;stroke-width:3}.pose .person{stroke:#e1faab;stroke-width:4.1}.pose .torso{stroke-width:5}.pose .head{fill:#e1faab}.pose .joint{fill:#a8c774}.pose .rear-limb{stroke:#8d9f72;stroke-width:3}.pose .weight{stroke:#f7d790;stroke-width:3.5}.cues{list-style:none;margin:0;padding:0;display:grid;gap:7px}.cues li{display:grid;grid-template-columns:2.65em 1fr;gap:8px;line-height:1.42}.cues b{color:#d4e1d7;font-size:.875rem;padding-top:2px}.cues span{font-size:1rem}.variant{display:flex;gap:9px;align-items:center;font-size:.875rem;margin:10px 0}.variant select{flex:1}
+.record{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.record-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.record-head h4{margin:0;font-size:1rem}.record-head label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.875rem}.record-head select{min-height:44px}.record-grid{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center}.record-grid.cardio{grid-template-columns:repeat(3,minmax(0,1fr))}.record-grid.bodyweight{grid-template-columns:46px minmax(0,1fr)}.column-label,.set-label{font-size:.875rem;color:var(--muted)}.entry{width:100%;font-size:1rem;font-variant-numeric:tabular-nums}.entry::placeholder{color:#889694}.entry.invalid{border-color:#fcca91}.entry.filled{border-color:#66894a;background:#18251b}.set-label{font-weight:650}.prev-record{color:var(--muted);margin:10px 0 0;font-size:.875rem;overflow-wrap:anywhere}.prev-record b{color:#d3e3d4}.footnote{color:var(--muted);font-size:.875rem;line-height:1.55;margin:15px 0 0}
+.action-bar{position:fixed;z-index:6;bottom:0;left:0;right:0;background:#151d20fa;border-top:1px solid #3e4c47;padding:10px 0 calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}.action-inner{display:flex;justify-content:space-between;gap:14px;align-items:center}.progress{min-width:0;display:grid;gap:4px;font-size:.875rem}.progress strong{white-space:nowrap;font-variant-numeric:tabular-nums}.progress progress{width:min(120px,28vw);height:7px;accent-color:var(--accent)}.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:48px;padding:9px 15px;border:0;border-radius:10px;background:var(--accent);color:var(--ink);font-weight:800}.primary:hover{background:#e3ff9d}.primary svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}#copy-status:not(:empty){font-size:.875rem;color:var(--accent);padding-top:5px}dialog{border:1px solid var(--line);border-radius:var(--radius);max-width:min(540px,calc(100% - 28px));width:100%;background:var(--panel);color:var(--text);padding:20px}dialog::backdrop{background:#000b}dialog h2{margin:0}dialog textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#101417;color:var(--text);font-size:1rem}dialog form{margin-top:10px;text-align:right}
+@media(max-width:680px){.shell{padding-inline:14px}.header-inner{min-height:60px}.weekdays{gap:4px}.overview{margin-block:16px 18px;padding:17px;gap:12px;align-items:flex-start;flex-direction:column}.date-controls{width:100%;grid-template-columns:1fr 1.15fr;align-items:center;gap:4px 9px}.date-controls label{grid-column:1/-1}.date-controls input{width:100%}.date-feedback{grid-column:1/-1}.cards{grid-template-columns:1fr;gap:13px}.card{padding:14px}.exercise-links{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}.exercise-links button{white-space:nowrap;flex-shrink:0}.card h3{font-size:1.2rem}}
+@media(prefers-reduced-motion:no-preference){.card{scroll-behavior:smooth}}
+.set-label small{display:block;color:var(--accent);font-weight:500;font-size:.75rem;line-height:1.1}.set-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:10px}.set-actions button{min-height:44px;border-radius:8px;padding:6px 11px;font-size:.875rem;font-weight:650}.add-set{color:var(--accent);background:#273321;border:1px solid #597244}.add-set:hover{background:#31402a}.drop-set{color:var(--muted);border:1px solid var(--line);background:transparent}
+
+[hidden]{display:none!important}
+.secondary{
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--soft);
+  color:var(--text);
+  min-height:44px;
+  padding:6px 12px;
+  font-size:.875rem;
+  font-weight:650;
+}
+.secondary:hover:not(:disabled){border-color:var(--muted)}
+.secondary:disabled{opacity:.45;cursor:default}
+.workout-index{align-items:center}
+#day-count{font-weight:500;margin-inline-start:4px;white-space:nowrap}
+.plan-feedback{margin:0 0 10px;color:var(--accent);font-size:.875rem}
+.plan-feedback:empty,#plan-error:empty{display:none}
+.past-exercises{
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:var(--radius);
+  padding:15px;
+  margin-top:16px;
+}
+.past-exercises h2{font-size:1rem;margin:0 0 8px}
+.past-exercises ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.past-exercises li{display:grid;gap:2px;overflow-wrap:anywhere}
+.past-exercises li span{font-size:.875rem;color:var(--muted)}
+
+#plan-dialog{width:680px;max-width:calc(100% - 20px);padding:0;max-height:90vh;max-height:90dvh;overflow:hidden}
+#plan-form{display:flex;flex-direction:column;margin:0;text-align:left;max-height:89vh;max-height:89dvh}
+#plan-form>header,#plan-form>footer{padding:12px 16px}
+#plan-form>header{border-bottom:1px solid var(--line)}
+#plan-form>footer{border-top:1px solid var(--line)}
+#plan-title{font-size:1.3rem}
+#plan-scope,#plan-error{font-size:.875rem;margin:4px 0 0;color:var(--muted)}
+#plan-error{color:#ffc184;margin:0 0 6px}
+.plan-scroll{overflow:auto;overscroll-behavior:contain;padding:14px 16px}
+.plan-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plan-fields .wide{grid-column:1/-1}
+.plan-fields label,.plan-add label{display:grid;align-content:end;gap:4px;color:var(--muted);font-size:.875rem}
+.plan-fields input,.plan-fields select,.plan-add select{
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:6px 8px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#101417;
+  color:var(--text);
+  font-size:1rem;
+}
+.plan-fields textarea{min-height:44px;resize:vertical}
+.day-fields{margin-bottom:14px}
+.plan-exercise{border:1px solid var(--line);border-radius:10px;margin-block:8px}
+.plan-exercise>summary{padding:10px 12px;min-height:44px;font-weight:700;overflow-wrap:anywhere}
+.plan-exercise[open]>summary{border-bottom:1px solid var(--line)}
+.exercise-edit{padding:10px}
+.plan-alternative{border-top:1px solid var(--line);margin-top:10px}
+.plan-notes>summary,.plan-alternative>summary{padding:9px 0;min-height:44px;color:var(--muted)}
+.plan-order,.plan-buttons{display:flex;flex-wrap:wrap;gap:6px}
+.plan-order{margin-top:10px}
+.plan-remove{margin-inline-start:auto;color:#ffc184}
+.plan-buttons{justify-content:flex-end}
+.plan-add{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;margin-top:14px}
+.plan-add #add-custom{grid-column:1/-1;justify-self:start}
+@media(max-width:420px){
+  #plan-form>header,#plan-form>footer,.plan-scroll{padding-inline:12px}
+  .plan-fields{gap:8px}
+}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>训练手册</h1>
-<p class="sub">减脂增肌 6 个月，周一至周五，晨间空腹训练</p>
-<div class="wk"><label for="wk">当前是第</label><select id="wk"></select><span>周</span></div>
-</header>
-<nav id="tabs" role="tablist"></nav>
-<main id="app"></main>
-<section class="rule">
-<p><b>什么时候加重量：</b>某个动作所有组都做到次数上限，并且最后一组还留有 1 到 2 次余力，下次上肢加 2.5kg，下肢加 5kg。做不到就保持重量，把动作做标准。</p>
-<p><b>前两周：</b>重量偏轻，先熟悉动作轨迹，从第三周开始正式加重。</p>
-<p><b>身体信号：</b>关节出现尖锐疼痛、头晕或手抖发虚，立即停下处理，不要硬撑。</p>
-</section>
-</div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 16h14M5 12v8m4-11v14m14-14v14m4-11v8"/></svg></span><span>训练手册</span></div>
+      <span id="storage-status" class="storage-status" role="status">记录保存在本机</span>
+    </div>
+  </header>
+  <div class="navigation">
+    <div class="shell">
+      <nav id="weekdays" class="weekdays" aria-label="选择训练日"></nav>
+    </div>
+  </div>
+  <main class="shell" id="main">
+    <section id="day-overview" class="overview" aria-labelledby="day-title">
+      <div class="day-copy">
+        <p id="day-label" class="eyebrow"></p>
+        <h1 id="day-title">训练手册</h1>
+        <p id="day-description" class="day-description"></p>
+      </div>
+      <div class="date-controls">
+        <label for="session-date">训练日期</label>
+        <input type="date" id="session-date" required>
+        <div class="week-controls"><button id="prev-week" type="button">上周</button><button id="next-week" type="button">下周</button></div>
+        <p id="date-feedback" class="date-feedback" role="status"></p>
+      </div>
+    </section>
+    <div class="workout-index">
+      <h2>今日动作 <span id="day-count"></span></h2>
+      <button id="edit-plan" class="secondary" type="button">编辑训练计划</button>
+    </div>
+    <p id="plan-feedback" class="plan-feedback" role="status"></p>
+    <nav id="exercise-links" class="exercise-links" aria-label="跳到指定动作"></nav>
+    <div id="cards" class="cards"></div>
+    <section id="past-exercises" class="past-exercises" aria-labelledby="past-title" hidden>
+      <h2 id="past-title">本日其他动作记录</h2>
+      <ul id="past-list"></ul>
+    </section>
+    <p class="footnote">记录随输入保存在当前浏览器。换设备或清除浏览器数据后，该设备的旧记录不会出现在这里。训练后可复制文字发到教练聊天。</p>
+  </main>
+  <footer class="action-bar">
+    <div class="shell action-inner"><div class="progress"><strong id="progress-count"></strong><progress id="progress-bar" aria-label="已记录组数"></progress></div><button id="copy" class="primary" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>复制今日记录</button></div>
+    <div class="shell" id="copy-status" role="status"></div>
+  </footer>
+  <dialog id="copy-dialog" aria-labelledby="copy-title"><h2 id="copy-title">今日训练记录</h2><p>长按下方文字可手动复制。</p><textarea id="copy-text" rows="10" readonly aria-label="可复制的训练记录"></textarea><form method="dialog"><button class="primary" value="close">完成</button></form></dialog>
+  <dialog id="plan-dialog" aria-labelledby="plan-title">
+    <form id="plan-form">
+      <header>
+        <h2 id="plan-title">编辑训练计划</h2>
+        <p id="plan-scope"></p>
+      </header>
+      <div class="plan-scroll">
+        <div class="plan-fields day-fields">
+          <label>训练主题 <input id="plan-name" maxlength="60" required></label>
+          <label>类型与预计用时 <input id="plan-tag" maxlength="50"></label>
+          <label class="wide">训练说明 <textarea id="plan-description" rows="2" maxlength="240"></textarea></label>
+        </div>
+        <div id="plan-exercises"></div>
+        <div class="plan-add">
+          <label>从动作库添加 <select id="plan-template"></select></label>
+          <button class="secondary" id="add-template" type="button">添加到计划</button>
+          <button class="secondary" id="add-custom" type="button">新增自定义动作</button>
+        </div>
+      </div>
+      <footer>
+        <p id="plan-error" role="alert"></p>
+        <div class="plan-buttons">
+          <button id="cancel-plan" class="secondary" type="button">取消</button>
+          <button class="primary" type="submit">保存计划</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+  <noscript>请打开浏览器的 JavaScript 功能以使用训练手册。</noscript>
 <script>
-var D=[
-{n:'周一',t:'推',f:'胸、肩、三头',ex:[
-['杠铃卧推',4,'8',120,['肩胛收紧下沉，背部自然微拱，贴住凳面','杠铃落到乳头连线附近，小臂尽量垂直地面','推起时呼气，双脚踩实地面','重量接近极限时请人保护，或使用安全架']],
-['上斜哑铃卧推',3,'10',90,['凳子调到约 30 度','哑铃下放到胸上部两侧，肘与身体约 45 度','顶端不要锁死肘部，用胸发力向中间夹']],
-['坐姿哑铃推肩',3,'10',90,['核心收紧，腰不要过度后仰','哑铃从耳侧推向头顶上方','下放到约下巴的高度']],
-['侧平举',3,'15',60,['用小重量，微屈肘','肘带领手向两侧抬到与肩同高','不借力甩身体，下放慢一点']],
-['绳索下压',3,'12',60,['大臂夹紧身体，保持不动','只动小臂，下压到手臂完全伸直','回放时慢 2 秒']]]},
-{n:'周二',t:'拉',f:'背、二头',ex:[
-['高位下拉或引体向上',4,'8',120,['胸微挺，想着把肘向下、向后拉','拉到下巴到锁骨之间','不要靠身体后仰甩动，顶端停 1 秒']],
-['杠铃划船',4,'8',120,['髋向后推，上身前倾接近 45 度，背部保持平直','杠铃拉向肚脐位置','顶端挤压背部 1 秒再放下']],
-['坐姿划船',3,'10',90,['挺胸，先让肩胛向后收，再拉动手臂','拉到腹部','回放时背部不要弓']],
-['面拉',3,'15',60,['绳索高度与眼睛齐平','拉向脸部，肘高于手腕','轻重量，练的是后肩和肩袖']],
-['哑铃弯举',3,'12',60,['肘贴紧身体并固定','顶端挤压二头','下放慢 3 秒，不要甩腰']]]},
-{n:'周三',t:'腿和核心',f:'腿、臀、腹',ex:[
-['杠铃深蹲',4,'8',150,['双脚与肩同宽，脚尖略向外','吸气收紧腹部，膝盖与脚尖同方向','蹲到大腿接近平行，起身时全脚掌发力']],
-['罗马尼亚硬拉',3,'10',120,['膝盖微屈并基本固定，髋向后推','杠铃贴着大腿下滑到小腿中部，背始终平直','大腿后侧有明显拉伸感再起身']],
-['腿举',3,'12',90,['双脚放平台中间，与肩同宽','膝盖不要锁死','下放到膝盖约 90 度，腰臀不离开靠垫']],
-['腿弯举',3,'12',60,['髋部贴紧垫子','弯到顶端停 1 秒','缓慢放下']],
-['悬垂举腿',3,'12',60,['先收腹卷起骨盆，再抬腿','不要靠摆动借力','做不了就屈膝']],
-['平板支撑',3,'60',45,['肘在肩的正下方','身体成一条直线，收紧腹部和臀部，不塌腰','保持正常呼吸'],'s']]},
-{n:'周四',t:'上肢',f:'肩、胸背补量、手臂',ex:[
-['哑铃推肩',4,'10',90,['核心收紧，不要塌腰','从耳侧推到头顶上方','控制下放，不要砸下来']],
-['器械夹胸',3,'12',75,['肩胛固定在靠垫上，肘微屈','向中间夹到胸前停 1 秒','慢慢回放，保持胸部的拉伸感']],
-['单臂哑铃划船',3,'12',75,['一手一膝撑在凳上，背部平直','肘向后向上拉到腰侧','身体不要转动']],
-['侧平举',4,'15',60,['小重量，肘带领手向上','与肩同高即可，不用抬更高','下放慢一点']],
-['锤式弯举',3,'12',60,['手心相对，肘固定在身体两侧','不要摆动身体借力','顶端挤压，慢放']],
-['窄距俯卧撑或绳索下压',3,'12',60,['手略窄于肩，肘贴近身体','身体保持一条直线','做不了标准俯卧撑就用绳索下压']]]},
-{n:'周五',t:'全身和核心',f:'全身、腹',ex:[
-['硬拉',3,'6',150,['杠铃贴着小腿，髋略高于膝','吸气收紧腹部和背，让杠铃贴着腿拉起','站直时用臀发力，不要过度后仰','重量从轻开始，动作比重量重要']],
-['哑铃卧推',3,'10',90,['肩胛收紧，贴住凳面','哑铃下放到胸两侧，肘约 45 度','推起时胸部发力']],
-['高位下拉或引体向上',3,'10',90,['想着把肘拉向身体两侧','拉到锁骨附近','控制回放，肩不要耸']],
-['箭步蹲',3,'10',75,['步幅足够大，下蹲时身体垂直向下','前脚膝盖对着脚尖，不内扣','后膝轻触地面再起身']],
-['卷腹',3,'15',45,['下背贴地，用腹部卷起肩胛离地','下巴不要贴胸口','呼气时卷起，吸气时慢放']],
-['俄罗斯转体',3,'20',45,['上身后倾约 45 度，脚点地或离地','转动的是躯干，不是甩手','控制速度，保持背部挺直']]]}
-];
-var mem={};
-function get(k){try{var v=localStorage.getItem(k);return v===null?(mem[k]||''):v}catch(e){return mem[k]||''}}
-function set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
-var wk=+get('wk')||1,cur=0;
-var dow=new Date().getDay();cur=(dow>=1&&dow<=5)?dow-1:0;
-var wkSel=document.getElementById('wk'),tabs=document.getElementById('tabs'),app=document.getElementById('app');
-for(var i=1;i<=26;i++){var o=document.createElement('option');o.value=i;o.textContent=i;wkSel.appendChild(o)}
-wkSel.value=wk;
-wkSel.onchange=function(){wk=+wkSel.value;set('wk',wk);render()};
-function kf(w,d,e,s,f){return 'w'+w+'d'+d+'e'+e+'s'+s+f}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function render(){
-tabs.innerHTML=D.map(function(d,i){return '<button role="tab" aria-selected="'+(i===cur)+'" data-d="'+i+'"><b>'+d.n+'</b>'+d.t.slice(0,2)+'</button>'}).join('');
-var d=D[cur],h='<h2>'+d.n+'：'+d.t+'</h2><p class="focus">重点：'+d.f+'</p>';
-h+='<div class="box"><b>热身，约 8 分钟</b>快走或椭圆机 5 分钟，再做肩、髋的动态活动。第一个动作先用空杆或轻重量做 2 组，再进入正式组。练前 15 到 20 分钟可吃半根香蕉。</div>';
-d.ex.forEach(function(x,e){
-var sec=x[5]==='s',un=sec?'秒':'次';
-h+='<div class="ex"><h3>'+esc(x[0])+'<span>'+x[1]+' x '+x[2]+(sec?' 秒':'')+'</span></h3><p class="meta">组间休息 '+x[3]+' 秒</p>';
-h+='<details open><summary>动作要点</summary><ul>'+x[4].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></details>';
-var n=+get('n'+wk+'d'+cur+'e'+e)||x[1];for(var s=1;s<=n;s++){
-var pk=kf(wk-1,cur,e,s,'k'),pr=kf(wk-1,cur,e,s,'r');
-if(sec){h+='<div class="row one"><i>第'+s+'组</i><label><input inputmode="numeric" data-k="'+kf(wk,cur,e,s,'r')+'" placeholder="'+(get(pr)||'秒数')+'" value="'+esc(get(kf(wk,cur,e,s,'r')))+'" aria-label="第'+s+'组秒数">秒</label></div>'}
-else{h+='<div class="row"><i>第'+s+'组</i><label><input inputmode="decimal" data-k="'+kf(wk,cur,e,s,'k')+'" placeholder="'+(get(pk)||'重量')+'" value="'+esc(get(kf(wk,cur,e,s,'k')))+'" aria-label="第'+s+'组重量">kg</label><label><input inputmode="numeric" data-k="'+kf(wk,cur,e,s,'r')+'" placeholder="'+(get(pr)||'次数')+'" value="'+esc(get(kf(wk,cur,e,s,'r')))+'" aria-label="第'+s+'组次数">'+un+'</label></div>'}
+const workoutPlan = (() => {
+  const exercise = (id, name, equipment, photo, groups, reps, rest, load, cues, figure = id) => ({id, name, equipment, photo, groups, reps, rest, load, cues, figure});
+  const pulldown = (groups) => exercise('pulldown', '挂片高位下拉', '挂片式高位下拉机', '图 3', groups, '8–12', '2 分钟', 'plate', [
+    '坐稳，压腿垫贴住大腿，双脚踩实。', '肘向身体两侧下移，把手拉到胸前可控的位置。', '拉下时呼气，缓慢还原时吸气。', '上身保持轻微后倾，避免甩腰或把手拉到颈后。'
+  ]);
+  const rdl = (groups, reps) => exercise('rdl', '哑铃罗马尼亚硬拉', '一对哑铃', '图 21', groups, reps, '2–3 分钟', 'dumbbell', [
+    '双脚约髋宽，膝微弯，哑铃放在大腿前。', '臀向后送，哑铃贴腿下移，腿后侧有拉伸感就折返。', '下放时吸气并收紧躯干，站起时呼气。', '保持腰背自然，避免蹲下去、耸肩或站起时后仰。'
+  ]);
+  const calf = () => exercise('calf', '站姿提踵', '平地和稳固扶手', '', 2, '12–15', '60 秒', 'optional', [
+    '双脚约髋宽，轻扶固定支撑，膝盖自然伸直。', '前脚掌压地抬起脚跟，顶端短暂停一下。', '抬起时呼气，下放时吸气。', '慢慢落回，避免弹跳、脚踝向外倒或用手拉起身体。'
+  ]);
+  const squat = (reps, id = 'squat') => exercise(id, '深蹲训练器', 'Squat Trainer 挂片深蹲机', '图 6', 3, reps, '2–3 分钟', 'plate', [
+    '脚掌踩稳踏板，脚尖略朝外，双手轻握扶手。', '髋膝一起弯曲，在可控深度用全脚掌发力站起。', '下蹲前吸气稳住躯干，站起时呼气。', '膝盖跟着脚尖方向走，避免脚跟翘起或底部弹起。'
+  ], 'squat');
+  const incline = exercise('incline', '上斜杠铃卧推', '上斜卧推架＋杠铃', '图 24', 3, '8–12', '2–3 分钟', 'bar', [
+    '脚掌踩实，肩背贴凳，和搭子确认保护位置。', '杠铃有控制地落向上胸，再推回肩上方。', '下放时吸气，推起时呼气。', '保持手腕对齐前臂，避免弹杠、抬臀或肘部过度外张。'
+  ]);
+  incline.alternative = exercise('incline-db', '上斜哑铃推', '可调上斜凳＋一对哑铃', '图 21', 3, '8–12', '2–3 分钟', 'dumbbell', [
+    '上斜凳调到约 30°，双脚踩地，肩背靠实。', '哑铃从胸两侧向上推，两手对称，缓慢下放。', '下放时吸气，推起时呼气。', '保持手腕叠在肘上，避免腰过度拱起或哑铃相撞。'
+  ]);
+  const split = exercise('split', '哑铃原地分腿蹲', '一对哑铃', '图 21', 3, '8–12/侧', '2 分钟', 'dumbbell', [
+    '双脚前后分开，左右留一拳宽，后脚跟抬起。', '身体向下沉，前脚全掌踩稳，前腿推地站起。', '下沉时吸气，站起时呼气。', '前膝跟着脚尖，避免步幅太窄或靠后腿蹬起。左右各做一次计一轮。'
+  ]);
+  split.alternative = squat('10–12', 'squat-light');
+  return [
+    {day:'周一', name:'上肢 A', description:'胸、背、肩和肱三头肌。先完成推胸与下拉的工作组。', tag:'力量 · 45–65 分钟', exercises:[
+      exercise('chest', '坐姿推胸', '挂片式坐姿推胸机', '图 7', 3, '6–10', '2–3 分钟', 'plate', [
+        '座椅调到手柄与胸中部大致齐平，脚掌踩稳。', '背靠坐垫，双手向前推，缓慢回到胸部有拉伸感的位置。', '推时呼气，还原时吸气。', '避免耸肩、抬臀或用惯性推到肘关节猛锁。'
+      ]), pulldown(3),
+      exercise('row', '胸托划船', '胸托式挂片划船机', '图 4', 3, '8–12', '2 分钟', 'plate', [
+        '胸骨贴稳胸垫，双脚踩踏板，握住手柄。', '肘向身后拉，手柄移向肋骨附近，控制还原。', '拉时呼气，伸臂回程时吸气。', '胸口保持接触软垫，避免抬胸甩腰或耸肩。'
+      ]),
+      exercise('lateral', '哑铃侧平举', '一对哑铃', '图 21', 2, '12–15', '60–90 秒', 'dumbbell', [
+        '站稳，膝微弯，哑铃放在身体两侧，肘微屈。', '肘带动手臂向侧前方抬至接近肩高。', '抬起时呼气，下放时吸气。', '手腕自然，避免借腰摆动或耸肩抢力。'
+      ]),
+      exercise('pushdown', '绳索下压', '龙门架高滑轮＋绳柄', '图 1', 2, '10–15', '60–90 秒', 'stack', [
+        '面向滑轮站稳，上臂贴身，身体可微微前倾。', '固定上臂，伸直肘部把绳柄压向大腿两侧。', '下压时呼气，回程时吸气。', '避免上臂来回摆动，或用体重向下砸绳。'
+      ])]},
+    {day:'周二', name:'下肢 A ＋ 腹', description:'深蹲、髋铰链和卷腹。记录深蹲机的每侧挂片重量。', tag:'力量 · 45–65 分钟', exercises:[
+      squat('6–10'), rdl(3, '8–12'), calf(),
+      exercise('crunch', '绳索卷腹', '龙门架高滑轮＋绳柄', '图 1', 3, '10–15', '60–90 秒', 'stack', [
+        '跪在滑轮前，绳柄固定在头两侧，髋保持稳定。', '用腹部把肋骨卷向骨盆，末端稍停再回程。', '卷下时呼气，回到起始位时吸气。', '避免用手拉绳、屁股大幅后坐或猛低头。'
+      ])]},
+    {day:'周三', name:'有氧恢复', description:'让腿恢复的同时完成一次中等强度有氧。', tag:'有氧 · 35–45 分钟', exercises:[
+      exercise('walk', '跑步机快走／坡走', '跑步机', '图 9', 1, '35–45 分钟', '连续完成', 'cardio', [
+        '先平地慢走几分钟，再调到舒适的速度或坡度。', '身体自然直立，步幅自然，手臂随步伐摆动。', '用能完整说话的强度，保持自然呼吸。', '避免靠扶手悬挂身体或一次把速度和坡度都拉高。'
+      ])]},
+    {day:'周四', name:'上肢 B', description:'上斜推、水平拉和肩部。上斜推选定一个版本后固定记录。', tag:'力量 · 45–65 分钟', exercises:[
+      incline,
+      exercise('trow', '胸托 T 杆划船', '胸托 T 杆划船机', '图 22', 3, '8–12', '2 分钟', 'total-plate', [
+        '踩稳踏板，胸贴斜垫，手臂自然伸向手柄。', '肘向后移动，把手柄拉向身体，再慢慢下放。', '向上拉时呼气，回到底部时吸气。', '避免离开胸垫借腰发力或把下巴抬起来。'
+      ]), pulldown(2),
+      exercise('shoulder', '坐姿哑铃肩推', '有靠背的训练凳＋一对哑铃', '图 21', 2, '8–12', '90–120 秒', 'dumbbell', [
+        '坐稳踩地，哑铃在肩两侧，前臂大致竖直。', '两手向上推，肘朝身体略前方，下放到舒适位置。', '推起时呼气，下放时吸气。', '避免后仰把动作变成上斜推，或让手腕向后折。'
+      ]),
+      exercise('rear', '器械反向飞鸟', '蝴蝶机反向飞鸟模式', '图 11', 2, '12–15', '60–90 秒', 'stack', [
+        '面向靠垫坐稳，调座椅让手柄接近肩高。', '肘微弯，向两侧打开双臂，平稳返回。', '打开时呼气，合拢时吸气。', '胸口保持贴垫，避免耸肩或甩手往后拉。'
+      ])]},
+    {day:'周五', name:'下肢 B ＋ 腹', description:'单腿训练、较轻的硬拉和举膝，练完进入周末恢复。', tag:'力量 · 45–65 分钟', exercises:[
+      split, rdl(2, '10–12'), calf(),
+      exercise('knees', '肘撑举膝', '肘撑举腿架', '图 2 / 5', 3, '8–12', '60–90 秒', 'body', [
+        '前臂压稳软垫，握住手柄，背部轻贴靠垫。', '双膝弯曲上提，在顶端轻卷骨盆。', '抬膝时呼气，慢慢落腿时吸气。', '避免前后摆腿、塌肩或靠腰向前顶。'
+      ])]}
+  ];
+})();
+
+const drawExercise = (() => {
+  // Each pose contains the head, shoulders, hips, elbows, hands, knees and ankles.
+  const art = {
+    chest: {machine:'M32 108H127 M46 108V38H59V79H88 M59 83H89 M105 108V35H131V108', poses:[
+      [[68,34],[69,48],[73,79],[75,62],[84,52],[96,83],[98,103]],[[68,34],[69,48],[73,79],[92,53],[111,52],[96,83],[98,103]]], attachment:'press'},
+    pulldown: {machine:'M35 108H133 M109 108V16H139V108 M60 108V82H88 M85 76H102', poses:[
+      [[75,41],[75,54],[79,82],[85,35],[91,17],[95,81],[97,104]],[[74,41],[75,54],[79,82],[82,70],[89,54],[95,81],[97,104]]], attachment:'down'},
+    row: {machine:'M37 108H142 M45 108V81H69 M79 108L94 58 M88 55L99 60 M106 108L119 93H137 M120 32V56', poses:[
+      [[79,39],[80,52],[65,81],[97,62],[112,72],[88,88],[112,102]],[[79,39],[80,52],[65,81],[65,66],[89,71],[88,88],[112,102]]], attachment:'row'},
+    lateral: {front:true, poses:[
+      [[88,26],[88,42],[88,74],[69,58],[67,75],[76,92],[75,106]],[[88,26],[88,42],[88,74],[55,46],[34,46],[76,92],[75,106]]], attachment:'dumbbell'},
+    pushdown: {machine:'M37 108H140 M122 108V15H139V108 M122 15H103', poses:[
+      [[68,28],[66,42],[63,76],[71,64],[89,52],[72,92],[70,106]],[[68,28],[66,42],[63,76],[71,64],[80,83],[72,92],[70,106]]], attachment:'rope'},
+    squat: {machine:'M25 108H153 M35 105L93 98 M109 108V44H131V108 M112 63H143 M108 35H97', poses:[
+      [[76,25],[77,39],[72,71],[87,54],[105,48],[77,87],[74,103]],[[65,44],[65,56],[52,83],[86,65],[103,55],[82,82],[74,103]]]},
+    rdl: {poses:[
+      [[68,24],[68,39],[68,72],[78,56],[82,74],[74,88],[71,106]],[[105,50],[93,59],[58,73],[93,75],[92,92],[78,89],[72,106]]], attachment:'dumbbell'},
+    calf: {machine:'M34 108H139 M120 108V52H105', poses:[
+      [[71,27],[71,42],[70,74],[92,57],[107,55],[72,89],[72,103]],[[71,20],[71,35],[70,67],[92,51],[107,55],[72,82],[74,95]]], attachment:'calf'},
+    crunch: {machine:'M27 108H139 M104 108V15H132V108 M104 15H84', poses:[
+      [[60,42],[56,55],[56,79],[67,64],[65,46],[61,105],[39,106]],[[88,64],[75,59],[57,79],[86,78],[90,67],[61,105],[39,106]]], attachment:'rope'},
+    walk: {machine:'M23 108H146 M24 104H131L138 99 M130 101L138 58H119 M138 58L145 43H132', poses:[
+      [[85,26],[81,40],[80,69],[69,54],[74,62],[69,85],[51,102]],[[85,26],[81,40],[80,69],[92,54],[106,55],[92,84],[111,102]]], attachment:'walk', labels:['前脚落地','后脚蹬离']},
+    incline: {machine:'M26 108H145 M42 108L47 55 M48 58L93 85H114 M91 85L98 108 M122 108V27H138', poses:[
+      [[53,40],[64,54],[94,80],[82,56],[81,43],[118,82],[123,106]],[[53,40],[64,54],[94,80],[75,37],[80,19],[118,82],[123,106]]], attachment:'bar'},
+    'incline-db': {machine:'M26 108H145 M42 108L47 55 M48 58L93 85H114 M91 85L98 108', poses:[
+      [[53,40],[64,54],[94,80],[82,58],[81,45],[118,82],[123,106]],[[53,40],[64,54],[94,80],[75,37],[79,21],[118,82],[123,106]]], attachment:'dumbbell'},
+    trow: {machine:'M22 108H151 M34 108L52 99H77 M58 108L96 55 M75 68L105 48 M114 108L147 91', poses:[
+      [[112,34],[98,49],[69,72],[102,69],[104,87],[60,87],[55,103]],[[112,34],[98,49],[69,72],[80,60],[93,74],[60,87],[55,103]]], attachment:'tbar'},
+    shoulder: {front:true,machine:'M71 108H106 M88 108V85 M71 85H106 M70 83V40H106V83', poses:[
+      [[88,32],[88,46],[88,82],[62,54],[60,37],[72,85],[69,106]],[[88,32],[88,46],[88,82],[68,31],[65,13],[72,85],[69,106]]], attachment:'dumbbell'},
+    rear: {front:true,machine:'M46 107H130 M88 108V80 M72 81H104 M78 74V37H98V74 M42 24H134 M44 24V49 M132 24V49', poses:[
+      [[88,31],[88,44],[88,80],[68,54],[78,64],[73,85],[71,106]],[[88,31],[88,44],[88,80],[57,47],[41,45],[73,85],[71,106]]], attachment:'fly'},
+    split: {poses:[
+      [[75,26],[75,41],[75,74],[82,56],[82,73],[92,88],[110,106]],[[73,48],[74,63],[75,84],[81,75],[81,92],[101,84],[110,106]]], attachment:'dumbbell', rearLeg:[[56,88,42,106],[57,100,42,106]]},
+    knees: {machine:'M32 109H124 M49 108V22H61V73 M59 61H88V56 M49 99H66', poses:[
+      [[70,31],[65,43],[72,70],[67,57],[88,54],[82,91],[84,105]],[[70,31],[65,43],[72,70],[67,57],[88,54],[100,67],[104,89]]]},
+  };
+  const line = (points) => points.map(([x,y], index) => `${index ? 'L' : 'M'}${x} ${y}`).join(' ');
+  const path = (kind, d) => `<path class="${kind}" d="${d}"/>`;
+  function weight(kind, [x,y]) {
+    if (kind === 'dumbbell' || kind === 'bar') {
+      const span = kind === 'bar' ? 19 : 8;
+      return path('weight', `M${x-span} ${y}H${x+span} M${x-span} ${y-5}v10 M${x+span} ${y-5}v10`);
+    }
+    return '';
+  }
+  function panel(figure, stage, title) {
+    const [head, shoulder, hip, elbow, hand, knee, ankle] = figure.poses[stage];
+    const reflect = ([x,y]) => [176-x,y];
+    const leftShoulder = [shoulder[0] - 11, shoulder[1]];
+    const frontTorso = figure.front ? path('person torso', line([leftShoulder, hip, reflect(leftShoulder), leftShoulder])) : path('person torso', line([shoulder,hip]));
+    const arm = line([figure.front ? leftShoulder : shoulder,elbow,hand]);
+    const front = figure.front ? path('person',line([reflect(leftShoulder), reflect(elbow), reflect(hand)])) + path('person', line([hip,reflect(knee),reflect(ankle)])) + weight(figure.attachment,reflect(hand)) : '';
+    let extra = '';
+    if (figure.rearLeg) {
+      const [kx,ky,ax,ay] = figure.rearLeg[stage];
+      extra += path('rear-limb',line([hip,[kx,ky],[ax,ay],[ax+6,ay]]));
+    }
+    const [x,y] = hand;
+    const fixtures = {press:`M121 32L${x+8} ${y}H${x}`,down:`M109 16L${x} ${y}h-8`,row:`M126 57L${x+9} ${y}H${x}`,rope:`M104 15L${x} ${y}`,tbar:`M145 91L${x} ${y}`,fly:`M44 24L${x} ${y}M132 24L${176-x} ${y}`};
+    if (figure.attachment === 'calf') extra += path('person',`M${ankle[0]} ${ankle[1]}L${ankle[0]+10} 106`);
+    if (figure.attachment === 'walk') extra += path('rear-limb', line(stage ? [hip,[68,85],[73,103]] : [hip,[97,86],[115,102]]));
+    const foot = figure.attachment === 'calf' ? '' : path('person',`M${ankle[0]} ${ankle[1]}h7`);
+    return `<div class="pose"><svg viewBox="0 0 176 120" aria-hidden="true">
+      ${path('floor','M15 108H161')}${figure.machine ? path('machine',figure.machine) : ''}
+      ${fixtures[figure.attachment] ? path('machine',fixtures[figure.attachment]) : ''}${extra}
+      ${frontTorso}<circle class="head" cx="${head[0]}" cy="${head[1]}" r="7"/>
+      ${path('person',line([hip,knee,ankle]))}${foot}${path('person',arm)}${front}${weight(figure.attachment,hand)}
+      <circle class="joint" cx="${elbow[0]}" cy="${elbow[1]}" r="2.7"/>
+    </svg><span>${title}</span></div>`;
+  }
+  return (key) => {
+    if (!Object.hasOwn(art, key)) return '';
+    const figure = art[key];
+    const labels = figure.labels ?? ['起始位','结束位'];
+    return `<div class="pose-grid" aria-label="动作示意">${panel(figure,0,labels[0])}${panel(figure,1,labels[1])}</div>`;
+  };
+})();
+
+'use strict';
+
+const planStorageKey = 'weekday-training-notebook-plan-v1';
+const cueLabels = ['站姿', '发力', '呼吸', '避免'];
+const recordingTypes = {
+  plate: '每侧挂片', dumbbell: '单只哑铃', bar: '含杆总重', stack: '机器标重',
+  'total-plate': '挂片总重', body: '自重，只记次数', optional: '自重或额外重量', cardio: '有氧，记时长',
+};
+const exerciseVariants = exercise => exercise.alternative ? [exercise, exercise.alternative] : [exercise];
+const originalExercises = workoutPlan.flatMap(day => day.exercises.flatMap(exerciseVariants));
+const exerciseLibrary = new Map();
+for (const exercise of originalExercises) {
+  if (!exerciseLibrary.has(exercise.id)) exerciseLibrary.set(exercise.id, exercise);
 }
-h+='<div class="adj"><button data-a="-" data-e="'+e+'">－ 减一组</button><button data-a="+" data-e="'+e+'">＋ 加一组</button></div></div>'});
-h+='<div class="box"><b>练后有氧，约 15 分钟</b>爬坡快走或椭圆机，心率大约 120 到 135。时间紧的日子可以省略，力量训练优先。练完洗澡后吃早餐。</div>';
-h+='<button class="cp" id="cp">复制今日记录，发给教练</button><textarea id="out" rows="9" readonly hidden></textarea>';
-app.innerHTML=h}
-tabs.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;cur=+b.dataset.d;render();window.scrollTo(0,0)});
-app.addEventListener('input',function(ev){var k=ev.target.dataset.k;if(k)set(k,ev.target.value)});
-app.addEventListener('click',function(ev){var b=ev.target.closest('button[data-a]');if(!b)return;var e=+b.dataset.e,key='n'+wk+'d'+cur+'e'+e,n=+get(key)||D[cur].ex[e][1];n=b.dataset.a==='+'?Math.min(n+1,8):Math.max(n-1,1);set(key,n);var y=window.scrollY;render();window.scrollTo(0,y)});
-app.addEventListener('click',function(ev){if(ev.target.id!=='cp')return;var d=D[cur],L=['第'+wk+'周 '+d.n+' '+d.t];d.ex.forEach(function(x,e){var sec=x[5]==='s',n=+get('n'+wk+'d'+cur+'e'+e)||x[1],p=[];for(var s=1;s<=n;s++){var k=get(kf(wk,cur,e,s,'k')),r=get(kf(wk,cur,e,s,'r'));if(sec){if(r)p.push(r+'秒')}else if(k||r){p.push((k||'?')+'kg×'+(r||'?'))}}if(p.length)L.push(x[0]+'：'+p.join('、'))});if(L.length===1)L.push('今天还没有记录');var t=L.join('\n'),o=document.getElementById('out'),b=ev.target;o.value=t;o.hidden=false;o.select();var ok=function(){b.textContent='已复制，去粘贴给教练'},no=function(){b.textContent='请长按上面的文字，选择复制'};try{navigator.clipboard.writeText(t).then(ok,function(){try{document.execCommand('copy')?ok():no()}catch(e){no()}})}catch(e){try{document.execCommand('copy')?ok():no()}catch(e2){no()}}});
-render();
+const figureLibrary = new Map(originalExercises.map(exercise => [exercise.figure, exercise.name]));
+const htmlText = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
+
+let planVersions = {};
+try {
+  const saved = JSON.parse(localStorage.getItem(planStorageKey) ?? '{}');
+  if (saved && typeof saved === 'object' && !Array.isArray(saved)) planVersions = saved;
+} catch {
+  // The default plan is available even when the browser blocks storage.
+}
+
+function planForDate(date) {
+  const weekday = dayNumber(date);
+  const versions = planVersions[weekday] ?? {};
+  const latest = Object.keys(versions).filter(start => start <= date).sort().at(-1);
+  return latest ? versions[latest] : workoutPlan[weekday - 1];
+}
+
+function priorDefinition(id, date) {
+  const weekday = dayNumber(date);
+  const versions = planVersions[weekday] ?? {};
+  for (const start of Object.keys(versions).filter(start => start <= date).sort().reverse()) {
+    const found = versions[start].exercises.flatMap(exerciseVariants).find(exercise => exercise.id === id);
+    if (found) return found;
+  }
+  return exerciseLibrary.get(id);
+}
+
+function selectOptions(pairs, selected) {
+  return Array.from(pairs, ([value, name]) =>
+    `<option value="${htmlText(value)}"${value === selected ? ' selected' : ''}>${htmlText(name)}</option>`
+  ).join('');
+}
+
+function exerciseFields(exercise) {
+  const textInput = (field, label, max, required = false) =>
+    `<label>${label}<input data-field="${field}" maxlength="${max}" value="${htmlText(exercise[field])}"${required ? ' required' : ''}></label>`;
+  const notes = cueLabels.map((label, index) =>
+    `<label>${label}<textarea rows="2" maxlength="180" data-cue="${index}">${htmlText(exercise.cues[index])}</textarea></label>`
+  ).join('');
+  return `<div class="plan-fields">
+    ${textInput('name', '动作名称', 60, true)}
+    ${textInput('equipment', '器材', 80)}
+    <label>记录方式<select data-field="load">${selectOptions(Object.entries(recordingTypes), exercise.load)}</select></label>
+    <label data-group-label>计划组数<input type="number" inputmode="numeric" min="1" max="50" step="1" data-field="groups" value="${exercise.groups}" required></label>
+    <label><span data-reps-label></span><input data-field="reps" maxlength="30" value="${htmlText(exercise.reps)}" required></label>
+    ${textInput('rest', '组间休息／安排', 40)}
+    <label class="wide">器材与动作示意<select data-field="figure">${selectOptions([['', '暂无示意'], ...figureLibrary], exercise.figure)}</select></label>
+    <details class="wide plan-notes"><summary>动作要点</summary><div class="plan-fields">${notes}</div></details>
+  </div>`;
+}
+
+function initPlanEditor() {
+  const dialog = byId('plan-dialog');
+  const form = byId('plan-form');
+  const list = byId('plan-exercises');
+  const template = byId('plan-template');
+  const hint = byId('plan-error');
+  const cardData = new WeakMap();
+  let editDate;
+  let day;
+
+  function refreshControls() {
+    const cards = Array.from(list.children);
+    const used = new Set(cards.flatMap(card => exerciseVariants(cardData.get(card)).map(exercise => exercise.id)));
+    const choice = template.value;
+    const options = Array.from(exerciseLibrary.values()).filter(exercise => !used.has(exercise.id));
+    template.innerHTML = selectOptions([['', '请选择动作'], ...options.map(exercise => [exercise.id, exercise.name])], choice);
+    byId('add-template').disabled = !template.value;
+    cards.forEach((card, index) => {
+      card.querySelector('[data-up]').disabled = index === 0;
+      card.querySelector('[data-down]').disabled = index === cards.length - 1;
+    });
+  }
+
+  function appendCard(exercise, open = false) {
+    const card = document.createElement('details');
+    card.className = 'plan-exercise';
+    card.open = open;
+    cardData.set(card, exercise);
+    card.innerHTML = `<summary>${htmlText(exercise.name || '自定义动作')}</summary>
+      <div class="exercise-edit"><div class="plan-row">${exerciseFields(exercise)}</div>
+      ${exercise.alternative ? `<details class="plan-alternative"><summary>编辑备选动作</summary><div class="plan-row">${exerciseFields(exercise.alternative)}</div></details>` : ''}
+      <div class="plan-order">
+        <button class="secondary" type="button" data-up>上移</button>
+        <button class="secondary" type="button" data-down>下移</button>
+        <button class="secondary plan-remove" type="button" data-remove>移出计划</button>
+      </div></div>`;
+    const name = card.querySelector('[data-field="name"]');
+    name.addEventListener('input', () => {
+      card.firstElementChild.textContent = name.value.trim() || '自定义动作';
+    });
+    for (const row of card.querySelectorAll('.plan-row')) {
+      const load = row.querySelector('[data-field="load"]');
+      const updateMode = () => {
+        const cardio = load.value === 'cardio';
+        row.querySelector('[data-group-label]').hidden = cardio;
+        row.querySelector('[data-field="groups"]').disabled = cardio;
+        row.querySelector('[data-reps-label]').textContent = cardio ? '目标时长（如 30 分钟）' : '每组次数（如 8–12 或 8–12/侧）';
+      };
+      load.addEventListener('change', updateMode);
+      updateMode();
+    }
+    card.querySelector('[data-up]').addEventListener('click', event => {
+      list.insertBefore(card, card.previousElementSibling);
+      refreshControls();
+      (event.target.disabled ? card.firstElementChild : event.target).focus();
+    });
+    card.querySelector('[data-down]').addEventListener('click', event => {
+      list.insertBefore(card.nextElementSibling, card);
+      refreshControls();
+      (event.target.disabled ? card.firstElementChild : event.target).focus();
+    });
+    card.querySelector('[data-remove]').addEventListener('click', () => {
+      const neighbour = card.nextElementSibling ?? card.previousElementSibling;
+      card.remove();
+      refreshControls();
+      (neighbour?.firstElementChild ?? byId('add-custom')).focus();
+    });
+    list.append(card);
+    if (open) name.focus();
+  }
+
+  function readExercise(row, original) {
+    const read = field => row.querySelector(`[data-field="${field}"]`).value.trim();
+    const load = read('load');
+    const figure = read('figure');
+    const newIdentity = load !== original.load;
+    return {
+      id: newIdentity ? newExerciseId() : original.id,
+      name: read('name'),
+      equipment: read('equipment'),
+      photo: read('equipment') === original.equipment && figure === original.figure ? original.photo : '',
+      groups: load === 'cardio' ? 1 : Number(read('groups')),
+      reps: read('reps'),
+      rest: read('rest'),
+      load,
+      figure,
+      cues: Array.from(row.querySelectorAll('[data-cue]'), field => field.value.trim()),
+    };
+  }
+
+  function newExerciseId() {
+    return `custom-${globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`}`;
+  }
+
+  byId('edit-plan').addEventListener('click', () => {
+    editDate = sessionDate;
+    day = planForDate(editDate);
+    byId('plan-title').textContent = `编辑${day.day}训练计划`;
+    byId('plan-scope').textContent = `从 ${editDate} 起用于之后的${day.day}。更早日期保留原计划。`;
+    byId('plan-name').value = day.name;
+    byId('plan-tag').value = day.tag;
+    byId('plan-description').value = day.description;
+    hint.textContent = '';
+    list.replaceChildren();
+    for (const exercise of day.exercises) appendCard(exercise);
+    refreshControls();
+    dialog.showModal();
+  });
+  byId('cancel-plan').addEventListener('click', () => dialog.close());
+  template.addEventListener('change', () => { byId('add-template').disabled = !template.value; });
+  byId('add-template').addEventListener('click', () => {
+    const selected = exerciseLibrary.get(template.value);
+    if (!selected) return;
+    const {alternative, ...exercise} = selected;
+    appendCard(exercise, true);
+    refreshControls();
+  });
+  byId('add-custom').addEventListener('click', () => {
+    appendCard({id:newExerciseId(), name:'', equipment:'', photo:'', groups:3, reps:'', rest:'', load:'optional', cues:[], figure:''}, true);
+    refreshControls();
+  });
+  form.addEventListener('invalid', event => {
+    for (let parent = event.target.parentElement; parent && parent !== form; parent = parent.parentElement) {
+      if (parent.tagName === 'DETAILS') parent.open = true;
+    }
+  }, true);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const exercises = Array.from(list.children, card => {
+      const original = cardData.get(card);
+      const rows = card.querySelectorAll('.plan-row');
+      const exercise = readExercise(rows[0], original);
+      if (original.alternative) exercise.alternative = readExercise(rows[1], original.alternative);
+      return exercise;
+    });
+    const name = byId('plan-name').value.trim();
+    if (!name || exercises.flatMap(exerciseVariants).some(exercise => !exercise.name || !exercise.reps)) {
+      hint.textContent = '请填好训练主题、动作名称和目标次数或时长。';
+      return;
+    }
+    const weekday = dayNumber(editDate);
+    const updated = {day:day.day, name, description:byId('plan-description').value.trim(), tag:byId('plan-tag').value.trim(), exercises};
+    const next = {...planVersions, [weekday]:{...planVersions[weekday], [editDate]:updated}};
+    try {
+      // Records made before this edit keep the identity and recording mode they were entered with.
+      rememberExerciseDefinitions(editDate);
+      localStorage.setItem(planStorageKey, JSON.stringify(next));
+    } catch {
+      reportStorageProblem();
+      hint.textContent = '浏览器无法保存计划。编辑内容仍在这里，可以重试。';
+      return;
+    }
+    planVersions = next;
+    dialog.close();
+    render(sessionDate);
+    byId('plan-feedback').textContent = `已保存，从 ${editDate} 起使用。`;
+  });
+}
+
+'use strict';
+
+const storageKey = 'weekday-training-notebook-v1';
+const byId = (id) => document.getElementById(id);
+const units = ['kg', 'lb', '档'];
+let log = {};
+let sessionDate;
+let currentDay;
+
+function reportStorageProblem() {
+  const status = byId('storage-status');
+  status.textContent = '本机存储不可用，请复制留存';
+  status.classList.add('problem');
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  if (saved && typeof saved === 'object' && !Array.isArray(saved)) log = saved;
+} catch {
+  reportStorageProblem();
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(log));
+  } catch {
+    reportStorageProblem();
+  }
+}
+
+const iso = (date) => date.toISOString().slice(0,10);
+const dayNumber = (date) => new Date(`${date}T12:00:00Z`).getUTCDay();
+function addDays(date, amount) {
+  const value = new Date(`${date}T12:00:00Z`);
+  value.setUTCDate(value.getUTCDate() + amount);
+  return iso(value);
+}
+function localToday() {
+  const format = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
+  return format.format(new Date());
+}
+function validDate(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const parsed = new Date(`${date}T12:00:00Z`);
+  return Number.isFinite(parsed.getTime()) && iso(parsed) === date && dayNumber(date) >= 1 && dayNumber(date) <= 5;
+}
+function chooseDate(date) {
+  if (validDate(date)) location.hash = date;
+}
+const shortDate = (date) => `${Number(date.slice(5,7))}/${Number(date.slice(8,10))}`;
+const entriesOf = (date) => log[date]?.entries ?? {};
+
+function selectedExercise(exercise, date = sessionDate) {
+  if (!exercise.alternative) return exercise;
+  const picked = log[date]?.variants?.[exercise.id] ?? log[addDays(date,-7)]?.variants?.[exercise.id];
+  return picked === exercise.alternative.id ? exercise.alternative : exercise;
+}
+
+function editableRecord(exercise) {
+  log[sessionDate] ??= {entries:{},variants:{}};
+  const record = log[sessionDate].entries[exercise.id] ??= {unit:'kg',sets:[]};
+  record.exercise ??= exerciseDefinition(exercise);
+  return record;
+}
+
+function exerciseDefinition({id, name, load, groups, reps}) {
+  return {id, name, load, groups, reps};
+}
+
+function rememberExerciseDefinitions(start) {
+  let changed = false;
+  for (const [date, session] of Object.entries(log)) {
+    if (!validDate(date) || date < start || dayNumber(date) !== dayNumber(start)) continue;
+    for (const [id, record] of Object.entries(session.entries ?? {})) {
+      if (record.exercise) continue;
+      const definition = priorDefinition(id, date);
+      if (definition) {
+        record.exercise = exerciseDefinition(definition);
+        changed = true;
+      }
+    }
+  }
+  if (changed) localStorage.setItem(storageKey, JSON.stringify(log));
+}
+
+function setCount(exercise, date = sessionDate) {
+  if (exercise.load === 'cardio') return exercise.groups;
+  const record = entriesOf(date)[exercise.id];
+  if (!record) return exercise.groups;
+  const extra = record.additionalSets;
+  const legacyGroups = record.exercise?.groups ?? exercise.groups;
+  const legacySlots = Number.isSafeInteger(extra) && extra > 0 ? legacyGroups + extra : 0;
+  const lastFilled = (record.sets ?? []).findLastIndex(set => !emptySet(set)) + 1;
+  return Math.max(exercise.groups, record.setSlots ?? legacySlots, lastFilled);
+}
+
+function emptySet(set) {
+  return Object.values(set ?? {}).every(value => String(value ?? '').trim() === '');
+}
+
+function lastExtraIsEmpty(exercise) {
+  const count = setCount(exercise);
+  if (count <= exercise.groups) return false;
+  const set = entriesOf(sessionDate)[exercise.id]?.sets?.[count - 1];
+  return emptySet(set);
+}
+
+function addSet(exercise) {
+  if (exercise.load === 'cardio') return;
+  const record = editableRecord(exercise);
+  record.setSlots = setCount(exercise) + 1;
+  save();
+}
+
+function removeEmptyExtraSet(exercise) {
+  if (!lastExtraIsEmpty(exercise)) return;
+  const count = setCount(exercise);
+  const record = editableRecord(exercise);
+  record.setSlots = count - 1;
+  if (record.sets.length >= count) record.sets.length = count - 1;
+  save();
+}
+
+function number(value, type) {
+  const text = String(value ?? '').trim().replace(',', '.');
+  if (!text || !/^\d+(?:\.\d+)?$/.test(text)) return null;
+  const result = Number(text);
+  if (!Number.isFinite(result)) return null;
+  if (type === 'reps') return Number.isInteger(result) && result > 0 ? result : null;
+  if (type === 'minutes' || type === 'speed') return result > 0 ? result : null;
+  return result >= 0 ? result : null;
+}
+
+function complete(exercise, set) {
+  if (exercise.load === 'cardio') return number(set.minutes,'minutes') !== null;
+  if (number(set.reps, 'reps') === null) return false;
+  return ['body','optional'].includes(exercise.load) || number(set.weight,'weight') !== null;
+}
+
+const usesLoad = (exercise) => !['body','cardio'].includes(exercise.load);
+const perSide = (exercise) => exercise.reps.endsWith('/侧');
+const weightLabel = {plate:'每侧挂片', dumbbell:'单只重量', bar:'含杆总重', stack:'机器标重', 'total-plate':'挂片总重', optional:'额外重量'};
+
+function summarizeSet(exercise, set, unit) {
+  if (exercise.load === 'cardio') {
+    const fields = [[number(set.minutes,'minutes'),'分钟'],[number(set.incline,'incline'),'% 坡度'],[number(set.speed,'speed'),' km/h']];
+    return fields.filter(([value])=>value!==null).map(([value, label])=>`${value}${label}`).join('，');
+  }
+  const reps = number(set.reps,'reps');
+  const weight = number(set.weight,'weight');
+  if (reps === null && (!usesLoad(exercise) || weight === null)) return '';
+  const repetitions = reps === null ? '次数待填' : `${reps} 次${perSide(exercise) ? '/侧' : ''}`;
+  if (exercise.load === 'body' || (exercise.load === 'optional' && (weight === null || weight === 0))) return `自重 × ${repetitions}`;
+  return `${weight === null ? '重量待填' : `${weight} ${unit}`} × ${repetitions}`;
+}
+
+function summarizeExercise(exercise, date, showEmpty) {
+  const record = entriesOf(date)[exercise.id];
+  const unit = units.includes(record?.unit) ? record.unit : 'kg';
+  const sets = Array.from({length:setCount(exercise,date)}, (_, i) => summarizeSet(exercise, record?.sets?.[i] ?? {}, unit));
+  if (!sets.some(Boolean)) return '';
+  if (exercise.load === 'cardio') return sets[0];
+  return sets.map((set,i) => set || showEmpty ? `第${i+1}组 ${set || '未填写'}` : '').filter(Boolean).join(' · ');
+}
+
+function renderProgress() {
+  let planned = 0;
+  let entered = 0;
+  let cardio = 0;
+  for (const base of currentDay.exercises) {
+    const exercise = selectedExercise(base);
+    const count = setCount(exercise);
+    planned += count;
+    if (exercise.load === 'cardio') cardio++;
+    const sets = entriesOf(sessionDate)[exercise.id]?.sets ?? [];
+    entered += sets.slice(0,count).filter(set => set && complete(exercise,set)).length;
+  }
+  const label = cardio ? (cardio === planned ? '段' : '组／段') : '组';
+  byId('progress-count').textContent = planned ? `已记录 ${entered}/${planned} ${label}` : '当天无计划动作';
+  byId('progress-bar').hidden = !planned;
+  byId('progress-bar').max = planned || 1;
+  byId('progress-bar').value = entered;
+}
+
+function recordInput(exercise, type, group, label, placeholder) {
+  return `<input class="entry" type="text" inputmode="${type === 'reps' ? 'numeric' : 'decimal'}" autocomplete="off" maxlength="9" data-type="${type}" data-set="${group}" aria-label="${htmlText(exercise.name)} ${exercise.load === 'cardio' ? '' : `第${group+1}组 `}${label}" placeholder="${placeholder}">`;
+}
+
+function recordMarkup(exercise) {
+  if (exercise.load === 'cardio') {
+    const fields = [['minutes','时长（分钟）','35'],['incline','坡度（%）','可选'],['speed','速度（km/h）','可选']];
+    return `<div class="record-grid cardio">${fields.map(([type,label,placeholder])=>`<label class="column-label">${label}${recordInput(exercise,type,0,label,placeholder)}</label>`).join('')}</div>`;
+  }
+  const weighted = usesLoad(exercise);
+  const headings = `<span></span>${weighted ? `<span class="column-label">${weightLabel[exercise.load]}</span>` : ''}<span class="column-label">${perSide(exercise) ? '次数 / 每侧' : '次数'}</span>`;
+  const rows = Array.from({length:setCount(exercise)},(_, i)=>{
+    const lift = weighted ? recordInput(exercise,'weight',i,weightLabel[exercise.load],exercise.load === 'optional' ? '自重可空' : '重量') : '';
+    const extra = i >= exercise.groups ? '<small>加练</small>' : '';
+    return `<span class="set-label">第${i+1}组${extra}</span>${lift}${recordInput(exercise,'reps',i,'次数','次数')}`;
+  });
+  return `<div class="record-grid ${weighted ? '' : 'bodyweight'}">${headings}${rows.join('')}</div>
+    <div class="set-actions"><button type="button" class="add-set" aria-label="${htmlText(exercise.name)} 增加一组">＋ 增加一组</button><button type="button" class="drop-set" aria-label="${htmlText(exercise.name)} 移除末尾空组" hidden>移除末尾空组</button></div>`;
+}
+
+function applyInputStyle(input) {
+  const valid = number(input.value,input.dataset.type) !== null;
+  input.classList.toggle('filled', valid);
+  input.classList.toggle('invalid', Boolean(input.value.trim()) && !valid);
+  input.setAttribute('aria-invalid', String(Boolean(input.value.trim()) && !valid));
+}
+
+function buildCard(base) {
+  const exercise = selectedExercise(base);
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.id = `exercise-${base.id}`;
+  const options = base.alternative ? `<label class="variant">动作版本 <select>${selectOptions(exerciseVariants(base).map(({id, name}) => [id, name]), exercise.id)}</select></label>` : '';
+  const selectors = usesLoad(exercise) ? `<label>单位 <select class="unit">${units.map(unit=>`<option>${unit}</option>`).join('')}</select></label>` : '';
+  const dosage = exercise.load === 'cardio' ? `1 段 × ${exercise.reps}` : `${exercise.groups} 组 × ${exercise.reps} 次`.replace('/侧 次',' 次/侧');
+  const equipment = [exercise.equipment, exercise.photo].filter(Boolean).join(' · ');
+  const rest = exercise.load === 'cardio' ? exercise.rest : `组间休 ${exercise.rest}`;
+  const notes = exercise.cues.map((cue,i)=>cue ? `<li><b>${cueLabels[i]}</b><span>${htmlText(cue)}</span></li>` : '').join('');
+  card.innerHTML = `<h3>${htmlText(exercise.name)}</h3>${equipment ? `<p class="equipment">${htmlText(equipment)}</p>` : ''}${options}
+    <div class="specs"><span class="dose">${htmlText(dosage)}</span>${exercise.rest ? `<span>${htmlText(rest)}</span>` : ''}</div>
+    ${drawExercise(exercise.figure)}${notes ? `<ul class="cues">${notes}</ul>` : ''}
+    <div class="record"><div class="record-head"><h4>本次记录</h4>${selectors}</div>${recordMarkup(exercise)}<p class="prev-record"><b>上周同日</b> <span></span></p></div>`;
+  const previous = addDays(sessionDate,-7);
+  const last = summarizeExercise(exercise,previous,false);
+  card.querySelector('.prev-record span').textContent = last || '这项动作还没有记录';
+  const existing = entriesOf(sessionDate)[exercise.id];
+  const add = card.querySelector('.add-set');
+  const drop = card.querySelector('.drop-set');
+  if (add && drop) {
+    drop.hidden = !lastExtraIsEmpty(exercise);
+    add.addEventListener('click',()=>{
+      const index = setCount(exercise);
+      addSet(exercise);
+      const replacement = buildCard(base);
+      card.replaceWith(replacement);
+      replacement.querySelector(`input[data-set="${index}"]`).focus();
+      renderProgress();
+    });
+    drop.addEventListener('click',()=>{
+      removeEmptyExtraSet(exercise);
+      const replacement = buildCard(base);
+      card.replaceWith(replacement);
+      replacement.querySelector('.add-set').focus({preventScroll:true});
+      renderProgress();
+    });
+  }
+  const unit = card.querySelector('.unit');
+  if (unit) {
+    unit.value = units.includes(existing?.unit) ? existing.unit : 'kg';
+    unit.addEventListener('change',()=>{editableRecord(exercise).unit = unit.value; save();});
+  }
+  for (const input of card.querySelectorAll('input')) {
+    const index = Number(input.dataset.set);
+    const type = input.dataset.type;
+    input.value = existing?.sets?.[index]?.[type] ?? '';
+    applyInputStyle(input);
+    input.addEventListener('input',()=>{
+      const record = editableRecord(exercise);
+      record.sets[index] ??= {};
+      record.sets[index][type] = input.value;
+      applyInputStyle(input);
+      save();
+      if (drop) drop.hidden = !lastExtraIsEmpty(exercise);
+      renderProgress();
+    });
+  }
+  const variant = card.querySelector('.variant select');
+  if (variant) {
+    variant.value = exercise.id;
+    variant.addEventListener('change',()=>{
+      log[sessionDate] ??= {entries:{},variants:{}};
+      log[sessionDate].variants[base.id] = variant.value;
+      save();
+      const replacement = buildCard(base);
+      card.replaceWith(replacement);
+      replacement.querySelector('.variant select').focus({preventScroll:true});
+      const jump = byId('exercise-links').querySelector(`[data-exercise="${base.id}"]`);
+      jump.textContent = selectedExercise(base).name;
+      renderProgress();
+      renderPastRecords();
+    });
+  }
+  return card;
+}
+
+function otherRecords() {
+  const active = new Set(currentDay.exercises.map(base => selectedExercise(base).id));
+  const results = [];
+  for (const [id, record] of Object.entries(entriesOf(sessionDate))) {
+    if (active.has(id)) continue;
+    const exercise = record.exercise ?? priorDefinition(id, sessionDate);
+    if (!exercise) continue;
+    const summary = summarizeExercise(exercise, sessionDate, false);
+    if (summary) results.push({name:exercise.name, summary});
+  }
+  return results;
+}
+
+function renderPastRecords() {
+  const records = otherRecords();
+  byId('past-exercises').hidden = !records.length;
+  byId('past-list').innerHTML = records.map(({name, summary}) =>
+    `<li><strong>${htmlText(name)}</strong><span>${htmlText(summary)}</span></li>`
+  ).join('');
+}
+
+function render(date) {
+  sessionDate = date;
+  const index = dayNumber(date) - 1;
+  currentDay = planForDate(date);
+  byId('session-date').value = date;
+  byId('date-feedback').textContent = '';
+  byId('copy-status').textContent = '';
+  byId('plan-feedback').textContent = '';
+  byId('day-label').textContent = [currentDay.day, currentDay.tag].filter(Boolean).join(' · ');
+  byId('day-title').textContent = currentDay.name;
+  byId('day-description').textContent = currentDay.description;
+  byId('day-count').textContent = `${currentDay.exercises.length} 项`;
+  const monday = addDays(date,-index);
+  byId('weekdays').innerHTML = workoutPlan.map((day,i)=>{
+    const dateOfTab = addDays(monday,i);
+    return `<a href="#${dateOfTab}"${i === index ? ' aria-current="date"' : ''}>${day.day}<span class="tab-date">${shortDate(dateOfTab)}</span></a>`;
+  }).join('');
+  const jumps = currentDay.exercises.map((base)=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.exercise = base.id;
+    button.textContent = selectedExercise(base).name;
+    button.addEventListener('click',()=>byId(`exercise-${base.id}`).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}));
+    return button;
+  });
+  byId('exercise-links').replaceChildren(...jumps);
+  byId('cards').replaceChildren(...currentDay.exercises.map(buildCard));
+  renderProgress();
+  renderPastRecords();
+}
+
+const today = localToday();
+const initialDate = validDate(today) ? today : addDays(today,dayNumber(today) === 6 ? 2 : 1);
+
+function followRoute() {
+  const date = location.hash.slice(1);
+  if (!validDate(date)) {
+    history.replaceState(null,'',`#${initialDate}`);
+    render(initialDate);
+  } else {
+    render(date);
+  }
+}
+
+window.addEventListener('hashchange',()=>{followRoute();window.scrollTo(0,0);});
+byId('prev-week').addEventListener('click',()=>chooseDate(addDays(sessionDate,-7)));
+byId('next-week').addEventListener('click',()=>chooseDate(addDays(sessionDate,7)));
+byId('session-date').addEventListener('change',(event)=>{
+  const date = event.target.value;
+  if (validDate(date)) {
+    byId('date-feedback').textContent = '';
+    chooseDate(date);
+  } else {
+    byId('date-feedback').textContent = '请选择一个周一至周五的日期。';
+    event.target.value = sessionDate;
+  }
+});
+
+function buildCopyText() {
+  const lines = [`${sessionDate} ${currentDay.day}｜${currentDay.name}`];
+  for (const base of currentDay.exercises) {
+    const exercise = selectedExercise(base);
+    const recorded = summarizeExercise(exercise,sessionDate,true);
+    const note = weightLabel[exercise.load];
+    lines.push(`${exercise.name}${note && exercise.load !== 'optional' ? `（${note}）` : ''}：${recorded || '未填写'}`);
+  }
+  const others = otherRecords();
+  if (others.length) lines.push('本日其他动作记录', ...others.map(({name, summary}) => `${name}：${summary}`));
+  return lines.join('\n');
+}
+
+byId('copy').addEventListener('click', async ()=>{
+  const output = buildCopyText();
+  try {
+    await navigator.clipboard.writeText(output);
+    byId('copy-status').textContent = `已复制 ${shortDate(sessionDate)} 的训练记录`;
+  } catch {
+    const dialog = byId('copy-dialog');
+    const field = byId('copy-text');
+    field.value = output;
+    dialog.showModal();
+    field.focus();
+    field.select();
+  }
+});
+
+initPlanEditor();
+followRoute();
+
 </script>
 </body>
 </html>
